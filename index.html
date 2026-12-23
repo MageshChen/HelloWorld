@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Models & Coding Agents Matrix</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --row-alt: #162033;
+      --row-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.4;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    header { margin-bottom: 16px; }
+    h1 { font-size: 1.55rem; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+      align-items: center;
+    }
+    input, select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    input { flex: 1; min-width: 220px; }
+    .cap-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 1050px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #0b1120;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    thead th.sortable { cursor: pointer; user-select: none; }
+    thead th.sortable:hover { color: var(--accent); }
+    .sort-ind { font-size: 0.7rem; margin-left: 4px; color: var(--accent); }
+    thead th.center, tbody td.center { text-align: center; }
+    tbody tr { border-bottom: 1px solid rgba(51, 65, 85, 0.6); }
+    tbody tr:nth-child(even) { background: var(--row-alt); }
+    tbody tr:hover { background: var(--row-hover); }
+    tbody td { padding: 9px 8px; vertical-align: middle; }
+    .model-name { font-weight: 600; color: var(--text); }
+    .provider { font-size: 0.75rem; color: var(--muted); }
+    .yes { color: var(--green); font-weight: 700; }
+    .no { color: #475569; }
+    .partial { color: var(--amber); font-weight: 600; font-size: 0.78rem; }
+    .iface {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      margin: 1px 2px 1px 0;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .rating {
+      color: var(--amber);
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .best-for { font-size: 0.74rem; color: var(--muted); }
+    .reset-tag {
+      font-size: 0.75rem;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    .count { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+    a:hover { text-decoration: underline; }
+    .note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      font-size: 0.8rem;
+      color: #fde68a;
+    }
+  .dynamic{background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:14px;margin:16px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.actions button,.actions label{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px;cursor:pointer;font:inherit;font-size:.83rem}.actions input{min-width:100px;max-width:180px}.dynamic #stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:var(--bg);padding:12px;border-radius:8px;min-width:125px}.stat strong{display:block;color:var(--accent);font-size:1.4rem}.dynamic #status{font-size:.8rem;color:var(--muted);margin-top:10px}#comparison{margin-top:12px;overflow:auto;padding:12px;border:1px solid var(--accent);border-radius:8px}#comparison table{min-width:600px}#comparison td,#comparison th{padding:8px;border-bottom:1px solid var(--border)}body.light{--bg:#f1f5f9;--surface:#fff;--row-alt:#f8fafc;--row-hover:#e2e8f0;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0369a1;--green:#15803d;--amber:#a16207}body.light thead th{background:#e2e8f0}body.light .note{color:#854d0e}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media (max-width:700px){
+body{padding:10px;overflow-wrap:anywhere}
+input,select{font-size:16px;min-width:0;max-width:100%}
+.controls>*,.dynamic .actions>input{flex:1 1 100%;max-width:none}
+.chip,button{min-height:38px}
+.table-wrap{border:0;background:none}
+.table-wrap table{min-width:0}
+.table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}
+.table-wrap thead{display:none}
+.table-wrap tr{border:1px solid var(--border);border-radius:10px;margin-bottom:10px;padding:6px}
+.table-wrap td{padding:4px 6px;text-align:left!important}
+.table-wrap td:nth-child(n+2):nth-child(-n+7){display:inline-block;width:33%}
+td:nth-child(2)::before{content:"Chat "}td:nth-child(3)::before{content:"Code "}td:nth-child(4)::before{content:"Image "}
+td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio "}td:nth-child(7)::before{content:"Other "}
+}</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Free AI Models &amp; Agents — Comparison Matrix</h1>
+      <p class="subtitle">Rows = models/tools · Columns = capabilities (Chat, Code, Image, Video, Audio, Other), access, free tier &amp; reset cycle.</p>
+    </header>
+
+    <section class="dynamic">
+<form id="web" class="actions"><input id="webq" placeholder="Search online, e.g. qwen coder" required><button>Search online</button><button type="button" id="chg">What changed?</button></form>
+<div id="live" role="status"></div></section>
+    <div class="controls">
+      <input type="text" id="search" placeholder="Search model, provider, region, or note..." />
+      <select id="interfaceFilter">
+        <option value="all">All Access (CLI / IDE / App / API / Local)</option>
+        <option value="CLI">CLI / Terminal</option>
+        <option value="IDE">IDE / Editor</option>
+        <option value="App">Web / Desktop App</option>
+        <option value="API">API</option>
+        <option value="Local">Local (Offline)</option>
+      </select>
+      <select id="resetFilter">
+        <option value="all">All Reset Cycles</option>
+        <option value="None">No Limit (Local)</option>
+        <option value="Daily">Per-minute / Daily</option>
+        <option value="Monthly">Monthly</option>
+      </select>
+    </div>
+
+    <div class="cap-toggles" id="capToggles">
+      <span style="font-size:0.8rem;color:var(--muted);align-self:center;margin-right:4px;">Filter by capability:</span>
+      <button class="chip" data-cap="chat">Chat</button>
+      <button class="chip" data-cap="code">Code</button>
+      <button class="chip" data-cap="image">Image</button>
+      <button class="chip" data-cap="video">Video</button>
+      <button class="chip" data-cap="audio">Audio</button>
+      <button class="chip" data-cap="other">Other (Files/Agents/Tools)</button>
+    </div>
+
+    <div class="cap-toggles" id="accessToggles">
+      <span style="font-size:0.8rem;color:var(--muted);align-self:center;margin-right:4px;">Filter by access:</span>
+      <button class="chip access-chip" data-access="App">App</button>
+      <button class="chip access-chip" data-access="IDE">IDE</button>
+      <button class="chip access-chip" data-access="CLI">CLI</button>
+      <button class="chip access-chip" data-access="API">API</button>
+      <button class="chip access-chip" data-access="Local">Local</button>
+    </div>
+
+    <section class="dynamic"><div id="stats"></div><div class="actions"><button id="add">+ Add tool</button><button id="remove">Remove selected</button><button id="compare">Compare selected</button><button id="favOnly">☆ Favorites only</button><button id="export">Export JSON</button><label>Import JSON <input id="import" type="file" accept=".json,application/json"></label><button id="reset">Restore defaults</button><button id="theme">Light / Dark</button></div><label>Recommended for <select id="purpose"><option value="all">All uses</option><option value="code">Java / VS Code</option><option value="video">YouTube video</option><option value="image">Images</option><option value="local">Local AI</option></select></label><p id="status" role="status">Table below is manual and not verified. Use Search online for live results.</p><div id="comparison" hidden></div></section><div class="count" id="count"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="name">Model / Tool<span class="sort-ind" id="sort-name"></span></th>
+            <th class="center sortable" data-sort="chat">Chat<span class="sort-ind" id="sort-chat"></span></th>
+            <th class="center sortable" data-sort="code">Code<span class="sort-ind" id="sort-code"></span></th>
+            <th class="center sortable" data-sort="image">Image<span class="sort-ind" id="sort-image"></span></th>
+            <th class="center sortable" data-sort="video">Video<span class="sort-ind" id="sort-video"></span></th>
+            <th class="center sortable" data-sort="audio">Audio<span class="sort-ind" id="sort-audio"></span></th>
+            <th class="center sortable" data-sort="other">Other<span class="sort-ind" id="sort-other"></span></th>
+            <th class="sortable" data-sort="rating">Best For / Rating<span class="sort-ind" id="sort-rating"></span></th>
+            <th class="sortable" data-sort="access">Access<span class="sort-ind" id="sort-access"></span></th>
+            <th class="sortable" data-sort="free">Free Tier / Limit<span class="sort-ind" id="sort-free"></span></th>
+            <th class="sortable" data-sort="reset">Reset<span class="sort-ind" id="sort-reset"></span></th>
+            <th class="sortable" data-sort="promo">Promo / Trial<span class="sort-ind" id="sort-promo"></span></th>
+            <th>Link</th><th>Favorite / Select</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Catalog is manually maintained, not live verified.</strong><br><strong>Legend:</strong> <span class="yes">✓</span> Supported · <span class="partial">~</span> Partial / model-dependent · <span class="no">—</span> Not included. The table was built offline; verify exact quotas on each official site.
+    </div>
+
+    <div class="note" style="margin-top:10px;background:rgba(167,139,250,0.08);border-color:rgba(167,139,250,0.3);color:#e9d5ff;">
+      <strong>Where to Spot Live Flash Promos &amp; Free Trials:</strong><br/>
+      Flash offers (like 1-hour free premium model windows) aren't auto-fetched offline. Check these hubs or ask me to refresh when you want a live scan:<br/>
+      • <a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener noreferrer">OpenRouter Free Models</a> (rotating <code>:free</code> promos) ·
+      <a href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces</a> (ZeroGPU free demos) ·
+      <a href="https://lmarena.ai" target="_blank" rel="noopener noreferrer">LMArena</a> (free blind testing of new frontier models) ·
+      <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (preview model rollouts)
+    </div>
+  </div>
+
+  <script>
+    const TOOLS = [
+      {
+        name: "Google Antigravity & Gemini CLI",
+        provider: "Google · Global",
+        caps: { chat: "yes", code: "yes", image: "yes", video: "partial", audio: "partial", other: "yes" },
+        otherNote: "Agents, PDFs, browser",
+        rating: "4.7/5",
+        bestFor: "All-in-one dev agent",
+        access: ["App", "IDE", "CLI"],
+        free: "Free personal tier",
+        reset: "Daily / Rolling",
+        resetGroup: "Daily",
+        url: "https://antigravity.google"
+      },
+      {
+        name: "Google AI Studio (Gemini API)",
+        provider: "Google · Global",
+        caps: { chat: "yes", code: "yes", image: "yes", video: "yes", audio: "yes", other: "yes" },
+        otherNote: "Docs, structured JSON",
+        rating: "4.6/5",
+        bestFor: "Multimodal free API",
+        access: ["App", "API"],
+        free: "Free RPM/RPD limits",
+        reset: "Min / Daily",
+        resetGroup: "Daily",
+        url: "https://aistudio.google.com"
+      },
+      {
+        name: "GitHub Copilot Free",
+        provider: "GitHub · Global",
+        caps: { chat: "yes", code: "yes", image: "no", video: "no", audio: "no", other: "partial" },
+        otherNote: "PR & IDE context",
+        rating: "4.3/5",
+        bestFor: "VS Code autocomplete",
+        access: ["IDE", "CLI", "App"],
+        free: "Monthly completions/chats",
+        reset: "Monthly",
+        resetGroup: "Monthly",
+        url: "https://github.com/features/copilot"
+      },
+      {
+        name: "Cursor Free (Hobby)",
+        provider: "Anysphere · Global",
+        caps: { chat: "yes", code: "yes", image: "no", video: "no", audio: "no", other: "partial" },
+        otherNote: "Repo agent",
+        rating: "4.5/5",
+        bestFor: "Multi-file IDE coding",
+        access: ["IDE"],
+        free: "Limited agent/tab quota",
+        reset: "Monthly",
+        resetGroup: "Monthly",
+        url: "https://cursor.com"
+      },
+      {
+        name: "Windsurf Free",
+        provider: "Windsurf · Global",
+        caps: { chat: "yes", code: "yes", image: "no", video: "no", audio: "no", other: "partial" },
+        otherNote: "Cascade agent",
+        rating: "4.3/5",
+        bestFor: "Smooth IDE flow",
+        access: ["IDE"],
+        free: "Limited prompt credits",
+        reset: "Monthly",
+        resetGroup: "Monthly",
+        url: "https://windsurf.com"
+      },
+      {
+        name: "OpenRouter (:free models)",
+        provider: "OpenRouter · Global",
+        caps: { chat: "yes", code: "yes", image: "partial", video: "no", audio: "no", other: "partial" },
+        otherNote: "Multi-model router",
+        rating: "4.4/5",
+        bestFor: "Trying many free APIs",
+        access: ["API", "CLI"],
+        free: "Free rotating models",
+        reset: "Min / Daily",
+        resetGroup: "Daily",
+        url: "https://openrouter.ai/models?max_price=0"
+      },
+      {
+        name: "Groq Free API",
+        provider: "Groq · Global",
+        caps: { chat: "yes", code: "yes", image: "partial", video: "no", audio: "yes", other: "partial" },
+        otherNote: "Whisper STT, fast LLM",
+        rating: "4.5/5",
+        bestFor: "Fastest free inference",
+        access: ["API", "App"],
+        free: "Fast free rate limits",
+        reset: "Min / Daily",
+        resetGroup: "Daily",
+        url: "https://console.groq.com"
+      },
+      {
+        name: "Ollama (Local)",
+        provider: "Ollama · Local",
+        caps: { chat: "yes", code: "yes", image: "partial", video: "no", audio: "no", other: "yes" },
+        otherNote: "Offline, private API",
+        rating: "4.8/5",
+        bestFor: "Unlimited offline CLI",
+        access: ["Local", "CLI", "API", "App"],
+        free: "Unlimited (your PC)",
+        reset: "None",
+        resetGroup: "None",
+        url: "https://ollama.com"
+      },
+      {
+        name: "LM Studio (Local)",
+        provider: "Element Labs · Local",
+        caps: { chat: "yes", code: "yes", image: "partial", video: "no", audio: "no", other: "yes" },
+        otherNote: "GUI + local server",
+        rating: "4.4/5",
+        bestFor: "Easy local GUI",
+        access: ["Local", "App", "API"],
+        free: "Unlimited (your PC)",
+        reset: "None",
+        resetGroup: "None",
+        url: "https://lmstudio.ai"
+      },
+      {
+        name: "OpenAI ChatGPT / Codex",
+        provider: "OpenAI · Global",
+        caps: { chat: "yes", code: "yes", image: "yes", video: "partial", audio: "yes", other: "yes" },
+        otherNote: "Files, voice, search",
+        rating: "4.5/5",
+        bestFor: "General chat & voice",
+        access: ["App", "CLI"],
+        free: "Capped web tier",
+        reset: "Rolling / Daily",
+        resetGroup: "Daily",
+        url: "https://openai.com"
+      },
+      {
+        name: "Qwen / Qwen Code",
+        provider: "Alibaba · Global",
+        caps: { chat: "yes", code: "yes", image: "yes", video: "partial", audio: "partial", other: "yes" },
+        otherNote: "Open weights, CLI",
+        rating: "4.5/5",
+        bestFor: "Free coding open weights",
+        access: ["App", "CLI", "API", "Local"],
+        free: "Free web & open weights",
+        reset: "Daily / None",
+        resetGroup: "Daily",
+        url: "https://chat.qwen.ai"
+      },
+      {
+        name: "DeepSeek",
+        provider: "DeepSeek · Global",
+        caps: { chat: "yes", code: "yes", image: "no", video: "no", audio: "no", other: "partial" },
+        otherNote: "Reasoning + open weights",
+        rating: "4.4/5",
+        bestFor: "Logic & reasoning chat",
+        access: ["App", "Local"],
+        free: "Free web chat",
+        reset: "Fair-use / None",
+        resetGroup: "Daily",
+        url: "https://chat.deepseek.com"
+      },
+      {
+        name: "Claude Free",
+        provider: "Anthropic · Global",
+        caps: { chat: "yes", code: "yes", image: "no", video: "no", audio: "no", other: "yes" },
+        otherNote: "Artifacts, PDFs, analysis",
+        rating: "4.6/5",
+        bestFor: "Writing & clean coding",
+        access: ["App"],
+        free: "Limited message quota",
+        reset: "Rolling hours",
+        resetGroup: "Daily",
+        url: "https://claude.ai"
+      },
+      {
+        name: "Mistral Le Chat",
+        provider: "Mistral · EU",
+        caps: { chat: "yes", code: "yes", image: "yes", video: "no", audio: "no", other: "yes" },
+        otherNote: "Web search, fast chat",
+        rating: "4.3/5",
+        bestFor: "Fast EU-hosted chat",
+        access: ["App", "API"],
+        free: "Free web & API tier",
+        reset: "Daily / Min",
+        resetGroup: "Daily",
+        url: "https://chat.mistral.ai"
+      },
+      {
+        name: "Perplexity AI Free",
+        provider: "Perplexity · Global",
+        caps: { chat: "yes", code: "partial", image: "no", video: "no", audio: "no", other: "yes" },
+        otherNote: "Live web citations",
+        rating: "4.5/5",
+        bestFor: "Cited web research",
+        access: ["App"],
+        free: "Free search + limited Pro",
+        reset: "Daily",
+        resetGroup: "Daily",
+        url: "https://www.perplexity.ai"
+      },
+      {
+        name: "Hugging Face Spaces",
+        provider: "Hugging Face · Global",
+        caps: { chat: "yes", code: "yes", image: "yes", video: "yes", audio: "yes", other: "yes" },
+        otherNote: "Open demos & weights",
+        rating: "4.6/5",
+        bestFor: "Trying open-source AI",
+        access: ["App", "API", "Local"],
+        free: "Free ZeroGPU / Spaces",
+        reset: "Daily",
+        resetGroup: "Daily",
+        url: "https://huggingface.co/spaces"
+      },
+      {
+        name: "Cloudflare Workers AI",
+        provider: "Cloudflare · Global",
+        caps: { chat: "yes", code: "yes", image: "yes", video: "no", audio: "yes", other: "yes" },
+        otherNote: "Serverless edge API",
+        rating: "4.3/5",
+        bestFor: "Free edge AI API",
+        access: ["API"],
+        free: "Free daily neurons quota",
+        reset: "Daily",
+        resetGroup: "Daily",
+        url: "https://developers.cloudflare.com/workers-ai/"
+      },
+      {
+        name: "Cerebras Cloud",
+        provider: "Cerebras · US",
+        caps: { chat: "yes", code: "yes", image: "no", video: "no", audio: "no", other: "no" },
+        otherNote: "Ultra-fast inference",
+        rating: "4.4/5",
+        bestFor: "High-speed free LLM API",
+        access: ["API", "App"],
+        free: "Generous free RPM/TPM",
+        reset: "Min / Daily",
+        resetGroup: "Daily",
+        url: "https://cloud.cerebras.ai"
+      },
+      {
+        name: "Cohere Free Trial API",
+        provider: "Cohere · Global",
+        caps: { chat: "yes", code: "partial", image: "no", video: "no", audio: "no", other: "yes" },
+        otherNote: "RAG, embeddings, rerank",
+        rating: "4.2/5",
+        bestFor: "Search & RAG apps",
+        access: ["API", "App"],
+        free: "Free trial rate limit",
+        reset: "Monthly",
+        resetGroup: "Monthly",
+        url: "https://cohere.com"
+      },
+      {
+        name: "Leonardo AI Free",
+        provider: "Leonardo · Global",
+        caps: { chat: "no", code: "no", image: "yes", video: "partial", audio: "no", other: "partial" },
+        otherNote: "Upscaling, styles",
+        rating: "4.4/5",
+        bestFor: "Free daily AI images",
+        access: ["App", "API"],
+        free: "Free daily image tokens",
+        reset: "Daily",
+        resetGroup: "Daily",
+        url: "https://leonardo.ai"
+      },
+      {
+        name: "Kling AI Free",
+        provider: "Kuaishou · Global",
+        caps: { chat: "no", code: "no", image: "yes", video: "yes", audio: "no", other: "no" },
+        otherNote: "Text/Image to video",
+        rating: "4.3/5",
+        bestFor: "Free short AI videos",
+        access: ["App"],
+        free: "Free monthly/daily credits",
+        reset: "Monthly / Daily",
+        resetGroup: "Daily",
+        url: "https://klingai.com"
+      },
+      {
+        name: "Suno AI Free",
+        provider: "Suno · Global",
+        caps: { chat: "no", code: "no", image: "no", video: "no", audio: "yes", other: "no" },
+        otherNote: "Full songs & vocals",
+        rating: "4.5/5",
+        bestFor: "Free AI music & audio",
+        access: ["App"],
+        free: "Free daily song credits",
+        reset: "Daily",
+        resetGroup: "Daily",
+        url: "https://suno.com"
+      }
+    ];
+
+    const defaults=JSON.parse(JSON.stringify(TOOLS));
+    const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+    try{const saved=JSON.parse(store.get('catalogV3'));if(Array.isArray(saved)&&saved.every(valid))TOOLS.splice(0,TOOLS.length,...saved)}catch{}
+    const favorites=new Set(JSON.parse(store.get('favoritesV3')||'[]')),selected=new Set();let favoritesOnly=false;
+    function valid(t){return t&&typeof t.name==='string'&&typeof t.provider==='string'&&t.caps&&Array.isArray(t.access)&&typeof t.url==='string'&&t.url.startsWith('https://')&&typeof t.free==='string'&&typeof t.rating==='string'&&typeof t.bestFor==='string'&&typeof t.reset==='string'&&typeof t.resetGroup==='string'&&typeof t.otherNote==='string'}
+    function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function save(){store.set('catalogV3',JSON.stringify(TOOLS));store.set('favoritesV3',JSON.stringify([...favorites]))}
+    function msg(t){document.getElementById('status').textContent=t}
+    const tbody = document.getElementById("tbody");
+    const searchEl = document.getElementById("search");
+    const interfaceEl = document.getElementById("interfaceFilter");
+    const resetEl = document.getElementById("resetFilter");
+    const countEl = document.getElementById("count");
+    const activeCaps = new Set();
+    const activeAccess = new Set();
+    let sortKey = null;
+    let sortDir = "desc";
+
+    document.querySelectorAll("th.sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) {
+          sortDir = sortDir === "desc" ? "asc" : "desc";
+        } else {
+          sortKey = key;
+          sortDir = key === "rating" ? "desc" : "asc";
+        }
+        render();
+      });
+    });
+
+    document.querySelectorAll(".chip:not(.access-chip)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cap = btn.dataset.cap;
+        if (activeCaps.has(cap)) {
+          activeCaps.delete(cap);
+          btn.classList.remove("active");
+        } else {
+          activeCaps.add(cap);
+          btn.classList.add("active");
+        }
+        render();
+      });
+    });
+
+    document.querySelectorAll(".access-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const acc = btn.dataset.access;
+        if (activeAccess.has(acc)) {
+          activeAccess.delete(acc);
+          btn.classList.remove("active");
+        } else {
+          activeAccess.add(acc);
+          btn.classList.add("active");
+        }
+        render();
+      });
+    });
+
+    function mark(val) {
+      if (val === "yes") return `<span class="yes">✓</span>`;
+      if (val === "partial") return `<span class="partial">~</span>`;
+      return `<span class="no">—</span>`;
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const iface = interfaceEl.value;
+      const rst = resetEl.value;
+
+      const filtered = TOOLS.filter(t => {
+        const text = [t.name, t.provider, t.otherNote, t.free, t.access.join(" ")].join(" ").toLowerCase();
+        if (q && !text.includes(q)) return false;
+        if(favoritesOnly&&!favorites.has(t.name))return false;
+        const purpose=document.getElementById('purpose').value;
+        if(purpose==='local'&&!t.access.includes('Local'))return false;
+        if(['code','video','image'].includes(purpose)&&t.caps[purpose]!=='yes')return false;
+        if (iface !== "all" && !t.access.includes(iface)) return false;
+        if (rst !== "all" && t.resetGroup !== rst) return false;
+        for (const cap of activeCaps) {
+          if (t.caps[cap] !== "yes") return false;
+        }
+        for (const acc of activeAccess) {
+          if (!t.access.includes(acc)) return false;
+        }
+        return true;
+      });
+
+      if (sortKey) {
+        const capRank = { yes: 2, partial: 1, no: 0 };
+        filtered.sort((a, b) => {
+          let va, vb;
+          if (sortKey === "rating") {
+            va = parseFloat(a.rating);
+            vb = parseFloat(b.rating);
+          } else if (["chat", "code", "image", "video", "audio", "other"].includes(sortKey)) {
+            va = capRank[a.caps[sortKey]];
+            vb = capRank[b.caps[sortKey]];
+          } else if (sortKey === "access") {
+            va = a.access.join(", ").toLowerCase();
+            vb = b.access.join(", ").toLowerCase();
+          } else if (sortKey === "free") {
+            va = a.free.toLowerCase();
+            vb = b.free.toLowerCase();
+          } else if (sortKey === "name") {
+            va = a.name.toLowerCase();
+            vb = b.name.toLowerCase();
+          } else if (sortKey === "reset") {
+            va = a.reset.toLowerCase();
+            vb = b.reset.toLowerCase();
+          } else if (sortKey === "promo") {
+            va = (a.promo || "Check live").toLowerCase();
+            vb = (b.promo || "Check live").toLowerCase();
+          }
+          if (va < vb) return sortDir === "asc" ? -1 : 1;
+          if (va > vb) return sortDir === "asc" ? 1 : -1;
+          return 0;
+        });
+      }
+
+      document.querySelectorAll(".sort-ind").forEach(el => el.textContent = "");
+      if (sortKey) {
+        const ind = document.getElementById("sort-" + sortKey);
+        if (ind) ind.textContent = sortDir === "asc" ? "▲" : "▼";
+      }
+
+      countEl.textContent = `Showing ${filtered.length} of ${TOOLS.length} models/tools`;
+      document.getElementById('stats').innerHTML=[['Tools',TOOLS.length],['Coding',TOOLS.filter(t=>t.caps.code==='yes').length],['Video',TOOLS.filter(t=>t.caps.video==='yes').length],['Local',TOOLS.filter(t=>t.access.includes('Local')).length],['Favorites',favorites.size]].map(([k,v])=>`<div class="stat"><strong>${v}</strong>${k}</div>`).join('');
+
+      tbody.innerHTML = filtered.map(t => `
+        <tr>
+          <td>
+            <div class="model-name">${esc(t.name)}</div>
+            <div class="provider">${esc(t.provider)}</div>
+          </td>
+          <td class="center">${mark(t.caps.chat)}</td>
+          <td class="center">${mark(t.caps.code)}</td>
+          <td class="center">${mark(t.caps.image)}</td>
+          <td class="center">${mark(t.caps.video)}</td>
+          <td class="center">${mark(t.caps.audio)}</td>
+          <td class="center" title="${esc(t.otherNote)}">${mark(t.caps.other)}<div class="provider">${esc(t.otherNote)}</div></td>
+          <td>
+            <div class="rating">★ ${esc(t.rating)}</div>
+            <div class="best-for">${esc(t.bestFor)}</div>
+          </td>
+          <td>${t.access.map(a => `<span class="iface">${esc(a)}</span>`).join("")}</td>
+          <td>${esc(t.free)}</td>
+          <td><span class="reset-tag">${esc(t.reset)}</span></td>
+          <td style="font-size:0.78rem;color:#cbd5e1;">${esc(t.promo || "Check live")}</td>
+          <td><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></td><td><button class="favorite" data-name="${esc(t.name)}" aria-label="Favorite ${esc(t.name)}">${favorites.has(t.name)?'★':'☆'}</button> <input class="pick" type="checkbox" data-name="${esc(t.name)}" aria-label="Select ${esc(t.name)}" ${selected.has(t.name)?'checked':''} style="min-width:auto"></td>
+        </tr>
+      `).join("") || `<tr><td colspan="14" style="text-align:center;color:var(--muted);padding:18px;">No matching models found.</td></tr>`;
+    }
+
+    tbody.addEventListener('click',e=>{if(!e.target.matches('.favorite'))return;const n=e.target.dataset.name;favorites.has(n)?favorites.delete(n):favorites.add(n);save();render()});
+    tbody.addEventListener('change',e=>{if(!e.target.matches('.pick'))return;const n=e.target.dataset.name;e.target.checked?selected.add(n):selected.delete(n)});
+    document.getElementById('purpose').addEventListener('change',render);
+    document.getElementById('favOnly').addEventListener('click',e=>{favoritesOnly=!favoritesOnly;e.target.textContent=favoritesOnly?'★ Favorites only':'☆ Favorites only';render()});
+    document.getElementById('add').addEventListener('click',()=>{const name=prompt('Tool name');if(!name||!name.trim())return;if(TOOLS.some(t=>t.name===name.trim())){msg('Name already exists');return}const url=prompt('Official HTTPS URL','https://');if(!url||!/^https:\/\/[^\s]+$/.test(url)){msg('Valid HTTPS URL required');return}const provider=prompt('Provider','Custom')||'Custom';const free=prompt('Free tier description','Unverified')||'Unverified';const access=prompt('Access (App, IDE, CLI, API, Local)','App')||'App';const caps={};for(const c of ['chat','code','image','video','audio','other'])caps[c]=confirm('Supports '+c+'?')?'yes':'no';TOOLS.push({name:name.trim(),url,provider,free,access:access.split(',').map(x=>x.trim()).filter(x=>['App','IDE','CLI','API','Local'].includes(x)),caps,rating:'0/5',bestFor:'User added',otherNote:'User added',reset:'Unverified',resetGroup:'Daily'});save();render();msg('Tool added locally')});
+    document.getElementById('remove').addEventListener('click',()=>{if(!selected.size){msg('Select tools first');return}if(!confirm('Remove selected tools?'))return;for(let i=TOOLS.length-1;i>=0;i--)if(selected.has(TOOLS[i].name))TOOLS.splice(i,1);selected.clear();save();render()});
+    document.getElementById('compare').addEventListener('click',()=>{const arr=TOOLS.filter(t=>selected.has(t.name)).slice(0,4);if(arr.length<2){msg('Select 2 to 4 tools');return}const el=document.getElementById('comparison');const rows=[['Provider',t=>t.provider],['Free tier',t=>t.free],['Reset',t=>t.reset],['Best for',t=>t.bestFor],['Access',t=>t.access.join(', ')],...['chat','code','image','video','audio','other'].map(c=>[c,t=>t.caps[c]])];el.innerHTML='<h3>Comparison</h3><table><thead><tr><th>Feature</th>'+arr.map(t=>`<th>${esc(t.name)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(([label,fn])=>`<tr><th>${esc(label)}</th>${arr.map(t=>`<td>${esc(fn(t))}</td>`).join('')}</tr>`).join('')+'</tbody></table>';el.hidden=false});
+    document.getElementById('export').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(TOOLS,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='ai-catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+    document.getElementById('import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw Error();const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.length>1000||!data.every(valid)||new Set(data.map(t=>t.name)).size!==data.length)throw Error();TOOLS.splice(0,TOOLS.length,...data);selected.clear();save();render();msg('Imported '+data.length+' tools')}catch{msg('Invalid catalog JSON; unchanged')}e.target.value=''});
+    document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Restore original catalog?'))return;TOOLS.splice(0,TOOLS.length,...JSON.parse(JSON.stringify(defaults)));selected.clear();favorites.clear();save();render()});
+    document.getElementById('theme').addEventListener('click',()=>{document.body.classList.toggle('light');store.set('themeV3',document.body.classList.contains('light')?'light':'dark')});if(store.get('themeV3')==='light')document.body.classList.add('light');
+    searchEl.addEventListener("input", render);
+    interfaceEl.addEventListener("change", render);
+    resetEl.addEventListener("change", render);
+    render();
+
+    const live=document.getElementById('live');
+    const link=r=>/^https?:\/\//.test(r.url)?`<a style="white-space:normal" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>`:esc(r.title);
+    const list=a=>a.length?'<ul style="margin-left:18px">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p>None</p>';
+    async function get(u){const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+    const item=(title,url,info)=>({title,url,info});
+    const free=async()=>(await get('https://openrouter.ai/api/v1/models')).data.filter(m=>m.pricing?.prompt==='0'&&m.pricing?.completion==='0');
+    const sources={
+      'OpenRouter free models':async q=>(await free()).filter(m=>q.toLowerCase().split(/\s+/).every(w=>m.id.toLowerCase().includes(w))).slice(0,15).map(m=>item(m.id,'https://openrouter.ai/'+m.id,'context '+m.context_length)),
+      'Hugging Face':async q=>(await get('https://huggingface.co/api/models?sort=downloads&limit=10&search='+encodeURIComponent(q))).map(m=>item(m.id,'https://huggingface.co/'+m.id,(m.downloads||0).toLocaleString()+' downloads')),
+      'GitHub':async q=>(await get('https://api.github.com/search/repositories?sort=stars&per_page=10&q='+encodeURIComponent(q))).items.map(r=>item(r.full_name,r.html_url,r.stargazers_count.toLocaleString()+' stars - '+(r.description||''))),
+      'Hacker News (latest)':async q=>(await get('https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=10&query='+encodeURIComponent(q))).hits.map(h=>item(h.title,h.url||'https://news.ycombinator.com/item?id='+h.objectID,h.created_at.slice(0,10)))
+    };
+    async function search(q){
+      const out=await Promise.all(Object.entries(sources).map(async([n,f])=>{try{return[n,{results:await f(q)}]}catch(e){return[n,{error:e.message}]}}));
+      return Object.fromEntries(out);
+    }
+    async function changes(){
+      const now=(await free()).map(m=>m.id).sort();
+      let old=null;try{old=JSON.parse(store.get('freeSnap'))}catch{}
+      const since=new Date().toLocaleString();
+      store.set('freeSnap',JSON.stringify({since,models:now}));
+      return{total:now.length,since:old?.since,added:old?now.filter(x=>!old.models.includes(x)):[],removed:old?old.models.filter(x=>!now.includes(x)):[]};
+    }
+    async function api(job,show){
+      live.textContent='Loading...';
+      try{live.innerHTML=show(await job())}catch(e){live.textContent='Failed: '+e.message}
+    }
+    document.getElementById('web').addEventListener('submit',e=>{e.preventDefault();api(()=>search(document.getElementById('webq').value.trim()),d=>Object.entries(d).map(([n,v])=>`<h3>${esc(n)}</h3>`+(v.error?`<p>${esc(v.error)}</p>`:list(v.results.map(r=>link(r)+' <span class="provider">'+esc(r.info)+'</span>')))).join(''))});
+    document.getElementById('chg').onclick=()=>api(changes,d=>`<p>${d.total} free OpenRouter models. ${d.since?'Changes since '+esc(d.since):'First check saved; run again later to see changes.'}</p>`+(d.since?'<h3>Added</h3>'+list(d.added.map(esc))+'<h3>Removed</h3>'+list(d.removed.map(esc)):''));
+  </script>
+</body>
+</html>
