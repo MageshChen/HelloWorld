@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Arena",
+    "url": "https://arena.ai",
+    "use": "Compare models side by side"
+  },
+  {
+    "name": "Duck.ai",
+    "url": "https://duck.ai",
+    "use": "Private chat without an account"
+  },
+  {
+    "name": "HuggingChat",
+    "url": "https://huggingface.co/chat",
+    "use": "Chat with open models"
+  },
+  {
+    "name": "Poe",
+    "url": "https://poe.com",
+    "use": "Many chatbots in one place"
+  },
+  {
+    "name": "NotebookLM",
+    "url": "https://notebooklm.google.com",
+    "use": "Questions and summaries from your documents"
+  },
+  {
+    "name": "Microsoft Copilot",
+    "url": "https://copilot.microsoft.com",
+    "use": "Chat and image creation"
+  },
+  {
+    "name": "Gamma",
+    "url": "https://gamma.app",
+    "use": "Making presentations"
+  }
+]
