@@ -526,15 +526,33 @@ try{const x=JSON.parse(store.get('mySites'));if(Array.isArray(x))mine=x}catch{}
 const okSite=x=>x&&typeof x.name==='string'&&typeof x.use==='string'&&/^https:\/\//.test(x.url);
 function allSites(){return [...shared,...mine.filter(m=>!shared.some(x=>x.url===m.url))].filter(okSite)}
 function showSites(){
-  document.getElementById('sites').innerHTML=allSites().map(x=>`<div class="site"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)} ↗</a> <span class="provider">${esc(x.use)}</span>${mine.some(m=>m.url===x.url)&&!shared.some(m=>m.url===x.url)?` <button data-del="${esc(x.url)}">Remove</button>`:''}</div>`).join('');
+  const row=x=>`<div class="site"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)} ↗</a> <span class="provider">${esc(x.use)}</span>${mine.some(m=>m.url===x.url)&&!shared.some(m=>m.url===x.url)?` <button data-del="${esc(x.url)}">Remove</button>`:''}</div>`;
+  const groups={};
+  for(const x of allSites())(groups[String(x.section||'')]??=[]).push(x);
+  const names=Object.keys(groups).filter(Boolean);
+  document.getElementById('sites').innerHTML=(groups['']||[]).map(row).join('');
+  document.getElementById('extra').innerHTML=names.map(n=>`<details class="box" open><summary>${esc(n)}</summary>${groups[n].map(row).join('')}</details>`).join('');
+  document.getElementById('seclist').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+  restoreBoxes();
 }
 document.getElementById('addsite').addEventListener('submit',e=>{
   e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim(),x={name:v('sname'),url:v('surl'),use:v('suse')},msg=document.getElementById('smsg');
+  const v=id=>document.getElementById(id).value.trim(),x={name:v('sname'),url:v('surl'),use:v('suse'),section:v('ssec')},msg=document.getElementById('smsg');
   if(!okSite(x)){msg.textContent='The link must start with https://';return}
   if(allSites().some(y=>y.url===x.url)){msg.textContent='Already listed';return}
   mine.push(x);store.set('mySites',JSON.stringify(mine));e.target.reset();msg.textContent='Saved on this device';showSites();
 });
-document.getElementById('sites').addEventListener('click',e=>{const u=e.target.dataset.del;if(!u)return;mine=mine.filter(m=>m.url!==u);store.set('mySites',JSON.stringify(mine));showSites()});
+document.addEventListener('click',e=>{const u=e.target.dataset.del;if(!u)return;mine=mine.filter(m=>m.url!==u);store.set('mySites',JSON.stringify(mine));showSites()});
 document.getElementById('sexport').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(allSites(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='sites.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
 fetch('sites.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{shared=d;showSites()}).catch(()=>{document.getElementById('smsg').textContent='Could not load sites.json';showSites()});
+
+// Minimise sections and remember it on this device
+let boxState={};
+try{boxState=JSON.parse(store.get('boxState'))||{}}catch{}
+const boxName=d=>d.querySelector('summary').textContent;
+function restoreBoxes(){document.querySelectorAll('details.box').forEach(d=>{if(boxName(d) in boxState)d.open=boxState[boxName(d)]})}
+document.addEventListener('toggle',e=>{if(!e.target.matches?.('details.box'))return;boxState[boxName(e.target)]=e.target.open;store.set('boxState',JSON.stringify(boxState))},true);
+const setBoxes=o=>document.querySelectorAll('details.box').forEach(d=>d.open=o);
+document.getElementById('minall').addEventListener('click',()=>setBoxes(false));
+document.getElementById('openall').addEventListener('click',()=>setBoxes(true));
+restoreBoxes();

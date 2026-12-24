@@ -13,7 +13,8 @@
       <p class="subtitle">Rows = models/tools · Columns = capabilities (Chat, Code, Image, Video, Audio, Other), access, free tier &amp; reset cycle.</p>
     </header>
 
-    <details class="box" open><summary>Search</summary>
+    <div class="actions"><button type="button" id="minall">Minimise all</button><button type="button" id="openall">Open all</button></div>
+<details class="box" open><summary>Search</summary>
 <form class="actions" action="https://www.google.com/search" method="get" target="_blank"><input name="q" placeholder="Search Google (opens new tab)" required><button>Google</button></form>
 <section class="dynamic">
 <form id="web" class="actions"><input id="webq" placeholder="Search online, e.g. qwen coder" required><button>Search online</button><button type="button" id="chg">What changed?</button></form>
@@ -27,9 +28,10 @@
 </section>
 </details>
 <details class="box"><summary>My AI sites</summary>
-<form id="addsite" class="actions"><input id="sname" placeholder="Name" required><input id="surl" type="url" placeholder="https://..." required><input id="suse" placeholder="Used for" required><button>Add site</button><button type="button" id="sexport">Export sites.json</button></form>
+<form id="addsite" class="actions"><input id="sname" placeholder="Name" required><input id="surl" type="url" placeholder="https://..." required><input id="suse" placeholder="Used for" required><input id="ssec" list="seclist" placeholder="Section (optional)"><datalist id="seclist"></datalist><button>Add site</button><button type="button" id="sexport">Export sites.json</button></form>
 <div class="count" id="smsg"></div><div id="sites"></div>
 </details>
+<div id="extra"></div>
 <details class="box"><summary>Free tools (manual list, not verified)</summary>
 
     <div class="controls">

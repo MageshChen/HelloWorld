@@ -149,3 +149,5 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
 .box>summary{cursor:pointer;font-weight:600;font-size:1.05rem;padding:4px 0}
 .box .dynamic{border:0;padding:0;background:none;margin:8px 0}
 .site{padding:8px 0;border-bottom:1px solid var(--border)}
+.box>summary::after{content:"+ Open";float:right;font-size:.8rem;font-weight:400;color:var(--accent)}
+.box[open]>summary::after{content:"– Minimise"}
