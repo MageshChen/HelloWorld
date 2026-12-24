@@ -163,6 +163,13 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
 <section class="dynamic">
 <form id="web" class="actions"><input id="webq" placeholder="Search online, e.g. qwen coder" required><button>Search online</button><button type="button" id="chg">What changed?</button></form>
 <div id="live" role="status"></div></section>
+    <section class="dynamic" id="orbox">
+<h2 style="font-size:1.15rem">OpenRouter models</h2>
+<div class="actions"><input id="orq" placeholder="Filter models, e.g. qwen" style="max-width:260px"><label><input type="checkbox" id="orfree" style="min-width:auto;flex:none"> Free only</label></div>
+<div class="count" id="orcount">Loading...</div>
+<div style="max-height:420px;overflow:auto"><table style="min-width:0"><thead><tr><th>Model</th><th>Context</th><th>Price per 1M tokens (in / out)</th></tr></thead><tbody id="orbody"></tbody></table></div>
+</section>
+<h2 style="font-size:1.15rem">Free tools (manual list, not verified)</h2>
     <div class="controls">
       <input type="text" id="search" placeholder="Search model, provider, region, or note..." />
       <select id="interfaceFilter">
@@ -728,6 +735,21 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
     }
     document.getElementById('web').addEventListener('submit',e=>{e.preventDefault();api(()=>search(document.getElementById('webq').value.trim()),d=>Object.entries(d).map(([n,v])=>`<h3>${esc(n)}</h3>`+(v.error?`<p>${esc(v.error)}</p>`:list(v.results.map(r=>link(r)+' <span class="provider">'+esc(r.info)+'</span>')))).join(''))});
     document.getElementById('chg').onclick=()=>api(changes,d=>`<p>${d.total} free OpenRouter models. ${d.since?'Changes since '+esc(d.since):'First check saved; run again later to see changes.'}</p>`+(d.since?'<h3>Added</h3>'+list(d.added.map(esc))+'<h3>Removed</h3>'+list(d.removed.map(esc)):''));
+
+    let orModels=[];
+    const isFree=m=>m.pricing?.prompt==='0'&&m.pricing?.completion==='0';
+    const price=v=>v==null||Number(v)<0?'varies':'$'+Number((v*1e6).toFixed(3));
+    function orRender(){
+      const words=document.getElementById('orq').value.toLowerCase().split(/\s+/),only=document.getElementById('orfree').checked;
+      const rows=orModels.filter(m=>(!only||isFree(m))&&words.every(w=>(m.id+' '+m.name).toLowerCase().includes(w)));
+      document.getElementById('orcount').textContent=rows.length+' of '+orModels.length+' models, free first ('+orModels.filter(isFree).length+' free)';
+      document.getElementById('orbody').innerHTML=rows.map(m=>`<tr><td><a style="white-space:normal" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener noreferrer">${esc(m.name||m.id)}</a></td><td>${esc(m.context_length?.toLocaleString()||'?')}</td><td>${isFree(m)?'<span class="yes">Free</span>':esc(price(m.pricing?.prompt)+' / '+price(m.pricing?.completion))}</td></tr>`).join('');
+    }
+    document.getElementById('orq').addEventListener('input',orRender);
+    document.getElementById('orfree').addEventListener('change',orRender);
+    fetch('https://openrouter.ai/api/v1/models').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+      .then(d=>{orModels=d.data.sort((a,b)=>isFree(b)-isFree(a)||a.id.localeCompare(b.id));orRender()})
+      .catch(e=>{document.getElementById('orcount').textContent='Could not load OpenRouter: '+e.message});
   </script>
 </body>
 </html>
