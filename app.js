@@ -527,20 +527,27 @@ const okSite=x=>x&&typeof x.name==='string'&&typeof x.use==='string'&&/^https:\/
 function allSites(){return [...shared,...mine.filter(m=>!shared.some(x=>x.url===m.url))].filter(okSite)}
 function showSites(){
   const row=x=>`<div class="site"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)} ↗</a> <span class="provider">${esc(x.use)}</span>${mine.some(m=>m.url===x.url)&&!shared.some(m=>m.url===x.url)?` <button data-del="${esc(x.url)}">Remove</button>`:''}</div>`;
-  const groups={};
+  const groups={},words=document.getElementById('sfind').value.toLowerCase().split(/\s+/).filter(Boolean);
+  if(words.length){
+    const hits=allSites().filter(x=>words.every(w=>[x.name,x.use,x.section].join(' ').toLowerCase().includes(w)));
+    document.getElementById('sites').innerHTML=hits.map(row).join('')||'<p>No matching site.</p>';
+    document.getElementById('extra').innerHTML='';
+    return;
+  }
   for(const x of allSites())(groups[String(x.section||'')]??=[]).push(x);
   const names=Object.keys(groups).filter(Boolean);
   document.getElementById('sites').innerHTML=(groups['']||[]).map(row).join('');
-  document.getElementById('extra').innerHTML=names.map(n=>`<details class="box" open><summary>${esc(n)}</summary>${groups[n].map(row).join('')}</details>`).join('');
+  document.getElementById('extra').innerHTML=names.map(n=>`<details class="box"><summary>${esc(n)}</summary>${groups[n].map(row).join('')}</details>`).join('');
   document.getElementById('seclist').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
   restoreBoxes();
 }
+document.getElementById('sfind').addEventListener('input',showSites);
 document.getElementById('addsite').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(),x={name:v('sname'),url:v('surl'),use:v('suse'),section:v('ssec')},msg=document.getElementById('smsg');
   if(!okSite(x)){msg.textContent='The link must start with https://';return}
   if(allSites().some(y=>y.url===x.url)){msg.textContent='Already listed';return}
-  mine.push(x);store.set('mySites',JSON.stringify(mine));e.target.reset();msg.textContent='Saved on this device';showSites();
+  mine.push(x);if(x.section){boxState[x.section]=true;store.set('boxState',JSON.stringify(boxState))}store.set('mySites',JSON.stringify(mine));e.target.reset();msg.textContent='Saved on this device';showSites();
 });
 document.addEventListener('click',e=>{const u=e.target.dataset.del;if(!u)return;mine=mine.filter(m=>m.url!==u);store.set('mySites',JSON.stringify(mine));showSites()});
 document.getElementById('sexport').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(allSites(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='sites.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});

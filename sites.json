@@ -1,37 +1,362 @@
 [
-  {
-    "name": "Arena",
-    "url": "https://arena.ai",
-    "use": "Compare models side by side"
-  },
-  {
-    "name": "Duck.ai",
-    "url": "https://duck.ai",
-    "use": "Private chat without an account"
-  },
-  {
-    "name": "HuggingChat",
-    "url": "https://huggingface.co/chat",
-    "use": "Chat with open models"
-  },
-  {
-    "name": "Poe",
-    "url": "https://poe.com",
-    "use": "Many chatbots in one place"
-  },
-  {
-    "name": "NotebookLM",
-    "url": "https://notebooklm.google.com",
-    "use": "Questions and summaries from your documents"
-  },
-  {
-    "name": "Microsoft Copilot",
-    "url": "https://copilot.microsoft.com",
-    "use": "Chat and image creation"
-  },
-  {
-    "name": "Gamma",
-    "url": "https://gamma.app",
-    "use": "Making presentations"
-  }
+ {
+  "name": "ChatGPT",
+  "url": "https://chatgpt.com",
+  "use": "Writing, coding, images, questions",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Microsoft Copilot",
+  "url": "https://copilot.microsoft.com",
+  "use": "Chat, research, image creation",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Gemini",
+  "url": "https://gemini.google.com",
+  "use": "Research, writing, image analysis",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Claude",
+  "url": "https://claude.ai",
+  "use": "Coding, document analysis, writing",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Perplexity",
+  "url": "https://perplexity.ai",
+  "use": "Research with web sources",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "NotebookLM",
+  "url": "https://notebooklm.google.com",
+  "use": "Document summaries, audio overviews",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Arena",
+  "url": "https://arena.ai",
+  "use": "Compare AI models",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Duck.ai",
+  "url": "https://duck.ai",
+  "use": "Privacy-focused chat",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Poe",
+  "url": "https://poe.com",
+  "use": "Many AI models in one place",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "HuggingChat",
+  "url": "https://huggingface.co/chat",
+  "use": "Chat with open models",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "DeepSeek",
+  "url": "https://chat.deepseek.com",
+  "use": "Reasoning, maths, coding",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Mistral Le Chat",
+  "url": "https://chat.mistral.ai",
+  "use": "Chat and document help",
+  "section": "AI chat, research & learning"
+ },
+ {
+  "name": "Canva",
+  "url": "https://canva.com",
+  "use": "Posters, thumbnails, presentations",
+  "section": "Images & design"
+ },
+ {
+  "name": "Adobe Firefly",
+  "url": "https://firefly.adobe.com",
+  "use": "Image generation and editing",
+  "section": "Images & design"
+ },
+ {
+  "name": "Microsoft Designer",
+  "url": "https://designer.microsoft.com",
+  "use": "Graphics and social media designs",
+  "section": "Images & design"
+ },
+ {
+  "name": "Ideogram",
+  "url": "https://ideogram.ai",
+  "use": "Images with readable text",
+  "section": "Images & design"
+ },
+ {
+  "name": "Leonardo AI",
+  "url": "https://leonardo.ai",
+  "use": "AI art and character design",
+  "section": "Images & design"
+ },
+ {
+  "name": "Krea",
+  "url": "https://krea.ai",
+  "use": "Image generation and enhancement",
+  "section": "Images & design"
+ },
+ {
+  "name": "Recraft",
+  "url": "https://recraft.ai",
+  "use": "Illustrations and vector design",
+  "section": "Images & design"
+ },
+ {
+  "name": "Craiyon",
+  "url": "https://craiyon.com",
+  "use": "Text to image",
+  "section": "Images & design"
+ },
+ {
+  "name": "Bing Image Creator",
+  "url": "https://bing.com/images/create",
+  "use": "Images from descriptions",
+  "section": "Images & design"
+ },
+ {
+  "name": "Runway",
+  "url": "https://runwayml.com",
+  "use": "Generate and edit AI videos",
+  "section": "Video"
+ },
+ {
+  "name": "Pika",
+  "url": "https://pika.art",
+  "use": "Animate images, short videos",
+  "section": "Video"
+ },
+ {
+  "name": "Luma",
+  "url": "https://lumalabs.ai",
+  "use": "AI video and cinematic motion",
+  "section": "Video"
+ },
+ {
+  "name": "Kling AI",
+  "url": "https://klingai.com",
+  "use": "Text or image to video",
+  "section": "Video"
+ },
+ {
+  "name": "PixVerse",
+  "url": "https://pixverse.ai",
+  "use": "Video effects and animations",
+  "section": "Video"
+ },
+ {
+  "name": "CapCut",
+  "url": "https://capcut.com",
+  "use": "Editing, captions, effects",
+  "section": "Video"
+ },
+ {
+  "name": "InVideo",
+  "url": "https://invideo.io",
+  "use": "Script to video",
+  "section": "Video"
+ },
+ {
+  "name": "HeyGen",
+  "url": "https://heygen.com",
+  "use": "Talking avatars and presenters",
+  "section": "Video"
+ },
+ {
+  "name": "Descript",
+  "url": "https://descript.com",
+  "use": "Edit video using transcripts",
+  "section": "Video"
+ },
+ {
+  "name": "Google Flow",
+  "url": "https://labs.google/flow",
+  "use": "AI filmmaking",
+  "section": "Video"
+ },
+ {
+  "name": "ElevenLabs",
+  "url": "https://elevenlabs.io",
+  "use": "AI voice generation",
+  "section": "Voice, music & audio"
+ },
+ {
+  "name": "Suno",
+  "url": "https://suno.com",
+  "use": "Complete songs",
+  "section": "Voice, music & audio"
+ },
+ {
+  "name": "Udio",
+  "url": "https://udio.com",
+  "use": "AI music",
+  "section": "Voice, music & audio"
+ },
+ {
+  "name": "Adobe Podcast",
+  "url": "https://podcast.adobe.com",
+  "use": "Improve voice recordings",
+  "section": "Voice, music & audio"
+ },
+ {
+  "name": "AIVA",
+  "url": "https://aiva.ai",
+  "use": "Instrumental music",
+  "section": "Voice, music & audio"
+ },
+ {
+  "name": "Otter.ai",
+  "url": "https://otter.ai",
+  "use": "Transcription and meeting notes",
+  "section": "Voice, music & audio"
+ },
+ {
+  "name": "TTSMaker",
+  "url": "https://ttsmaker.com",
+  "use": "Text to speech",
+  "section": "Voice, music & audio"
+ },
+ {
+  "name": "Whisper",
+  "url": "https://github.com/openai/whisper",
+  "use": "Open-source speech transcription",
+  "section": "Voice, music & audio"
+ },
+ {
+  "name": "GitHub Copilot",
+  "url": "https://github.com/features/copilot",
+  "use": "AI coding assistant",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Gemini Code Assist",
+  "url": "https://codeassist.google",
+  "use": "Code generation and debugging",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Google AI Studio",
+  "url": "https://aistudio.google.com",
+  "use": "Experiments and app prototypes",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Replit",
+  "url": "https://replit.com",
+  "use": "Build and run apps online",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Bolt",
+  "url": "https://bolt.new",
+  "use": "Websites from prompts",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Lovable",
+  "url": "https://lovable.dev",
+  "use": "Generate web apps",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "v0",
+  "url": "https://v0.app",
+  "use": "Generate React interfaces",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Continue",
+  "url": "https://continue.dev",
+  "use": "Open-source coding assistant",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Ollama",
+  "url": "https://ollama.com",
+  "use": "Run models locally",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "LM Studio",
+  "url": "https://lmstudio.ai",
+  "use": "Manage local models",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Hugging Face",
+  "url": "https://huggingface.co",
+  "use": "Open models and AI apps",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Antigravity",
+  "url": "https://antigravity.google",
+  "use": "Agentic development environment",
+  "section": "Coding & app development"
+ },
+ {
+  "name": "Gamma",
+  "url": "https://gamma.app",
+  "use": "Presentations",
+  "section": "Presentations, productivity & study"
+ },
+ {
+  "name": "Napkin AI",
+  "url": "https://napkin.ai",
+  "use": "Text to visual explanations",
+  "section": "Presentations, productivity & study"
+ },
+ {
+  "name": "Notion",
+  "url": "https://notion.so",
+  "use": "Notes, planning, AI help",
+  "section": "Presentations, productivity & study"
+ },
+ {
+  "name": "Grammarly",
+  "url": "https://grammarly.com",
+  "use": "Grammar and writing",
+  "section": "Presentations, productivity & study"
+ },
+ {
+  "name": "QuillBot",
+  "url": "https://quillbot.com",
+  "use": "Paraphrasing and summaries",
+  "section": "Presentations, productivity & study"
+ },
+ {
+  "name": "DeepL",
+  "url": "https://deepl.com",
+  "use": "Translation",
+  "section": "Presentations, productivity & study"
+ },
+ {
+  "name": "Elicit",
+  "url": "https://elicit.com",
+  "use": "Academic research",
+  "section": "Presentations, productivity & study"
+ },
+ {
+  "name": "Consensus",
+  "url": "https://consensus.app",
+  "use": "Research paper discovery",
+  "section": "Presentations, productivity & study"
+ },
+ {
+  "name": "Semantic Scholar",
+  "url": "https://semanticscholar.org",
+  "use": "Scientific literature search",
+  "section": "Presentations, productivity & study"
+ }
 ]
