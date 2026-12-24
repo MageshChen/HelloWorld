@@ -165,9 +165,9 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
 <div id="live" role="status"></div></section>
     <section class="dynamic" id="orbox">
 <h2 style="font-size:1.15rem">OpenRouter models</h2>
-<div class="actions"><input id="orq" placeholder="Filter models, e.g. qwen" style="max-width:260px"><label><input type="checkbox" id="orfree" style="min-width:auto;flex:none"> Free only</label></div>
+<div class="actions"><input id="orq" placeholder="Filter models, e.g. qwen" style="max-width:260px"><label><input type="checkbox" id="orfree" style="min-width:auto;flex:none"> Free only</label><select id="orcap"><option value="">Can do: anything</option><option>Chat / text</option><option>Reads images</option><option>Reads files</option><option>Hears audio</option><option>Watches video</option><option>Makes images</option><option>Makes audio</option><option>Uses tools</option><option>Reasoning</option></select></div>
 <div class="count" id="orcount">Loading...</div>
-<div style="max-height:420px;overflow:auto"><table style="min-width:0"><thead><tr><th>Model</th><th>Context</th><th>Price per 1M tokens (in / out)</th></tr></thead><tbody id="orbody"></tbody></table></div>
+<div style="max-height:420px;overflow:auto"><table style="min-width:0"><thead><tr><th>Model</th><th>Can do</th><th>Context</th><th>Price per 1M tokens (in / out)</th></tr></thead><tbody id="orbody"></tbody></table></div>
 </section>
 <h2 style="font-size:1.15rem">Free tools (manual list, not verified)</h2>
     <div class="controls">
@@ -711,7 +711,7 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
     const list=a=>a.length?'<ul style="margin-left:18px">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p>None</p>';
     async function get(u){const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
     const item=(title,url,info)=>({title,url,info});
-    const free=async()=>(await get('https://openrouter.ai/api/v1/models')).data.filter(m=>m.pricing?.prompt==='0'&&m.pricing?.completion==='0');
+    const free=async()=>(await get('https://openrouter.ai/api/v1/models')).data.filter(isFree);
     const sources={
       'OpenRouter free models':async q=>(await free()).filter(m=>q.toLowerCase().split(/\s+/).every(w=>m.id.toLowerCase().includes(w))).slice(0,15).map(m=>item(m.id,'https://openrouter.ai/'+m.id,'context '+m.context_length)),
       'Hugging Face':async q=>(await get('https://huggingface.co/api/models?sort=downloads&limit=10&search='+encodeURIComponent(q))).map(m=>item(m.id,'https://huggingface.co/'+m.id,(m.downloads||0).toLocaleString()+' downloads')),
@@ -737,16 +737,22 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
     document.getElementById('chg').onclick=()=>api(changes,d=>`<p>${d.total} free OpenRouter models. ${d.since?'Changes since '+esc(d.since):'First check saved; run again later to see changes.'}</p>`+(d.since?'<h3>Added</h3>'+list(d.added.map(esc))+'<h3>Removed</h3>'+list(d.removed.map(esc)):''));
 
     let orModels=[];
-    const isFree=m=>m.pricing?.prompt==='0'&&m.pricing?.completion==='0';
+    // Media generators can charge per item while token prices show 0, so require the :free tag for them.
+    const isFree=m=>m.pricing?.prompt==='0'&&m.pricing?.completion==='0'&&(m.id.endsWith(':free')||!(m.architecture?.output_modalities||[]).some(x=>x!=='text'));
+    function canDo(m){
+      const i=m.architecture?.input_modalities||[],o=m.architecture?.output_modalities||[],p=m.supported_parameters||[];
+      return [[o.includes('text'),'Chat / text'],[i.includes('image'),'Reads images'],[i.includes('file'),'Reads files'],[i.includes('audio'),'Hears audio'],[i.includes('video'),'Watches video'],[o.includes('image'),'Makes images'],[o.includes('audio')||o.includes('speech'),'Makes audio'],[p.includes('tools'),'Uses tools'],[p.includes('reasoning'),'Reasoning']].filter(x=>x[0]).map(x=>x[1]);
+    }
     const price=v=>v==null||Number(v)<0?'varies':'$'+Number((v*1e6).toFixed(3));
     function orRender(){
-      const words=document.getElementById('orq').value.toLowerCase().split(/\s+/),only=document.getElementById('orfree').checked;
-      const rows=orModels.filter(m=>(!only||isFree(m))&&words.every(w=>(m.id+' '+m.name).toLowerCase().includes(w)));
+      const words=document.getElementById('orq').value.toLowerCase().split(/\s+/),only=document.getElementById('orfree').checked,cap=document.getElementById('orcap').value;
+      const rows=orModels.filter(m=>(!only||isFree(m))&&(!cap||canDo(m).includes(cap))&&words.every(w=>(m.id+' '+m.name).toLowerCase().includes(w)));
       document.getElementById('orcount').textContent=rows.length+' of '+orModels.length+' models, free first ('+orModels.filter(isFree).length+' free)';
-      document.getElementById('orbody').innerHTML=rows.map(m=>`<tr><td><a style="white-space:normal" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener noreferrer">${esc(m.name||m.id)}</a></td><td>${esc(m.context_length?.toLocaleString()||'?')}</td><td>${isFree(m)?'<span class="yes">Free</span>':esc(price(m.pricing?.prompt)+' / '+price(m.pricing?.completion))}</td></tr>`).join('');
+      document.getElementById('orbody').innerHTML=rows.map(m=>`<tr><td><a style="white-space:normal" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener noreferrer">${esc(m.name||m.id)}</a></td><td>${canDo(m).map(c=>`<span class="iface">${c}</span>`).join('')}</td><td>${esc(m.context_length?.toLocaleString()||'?')}</td><td>${isFree(m)?'<span class="yes">Free</span>':esc(m.pricing?.prompt==='0'&&m.pricing?.completion==='0'?'Check model page':price(m.pricing?.prompt)+' / '+price(m.pricing?.completion))}</td></tr>`).join('');
     }
     document.getElementById('orq').addEventListener('input',orRender);
     document.getElementById('orfree').addEventListener('change',orRender);
+    document.getElementById('orcap').addEventListener('change',orRender);
     fetch('https://openrouter.ai/api/v1/models').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
       .then(d=>{orModels=d.data.sort((a,b)=>isFree(b)-isFree(a)||a.id.localeCompare(b.id));orRender()})
       .catch(e=>{document.getElementById('orcount').textContent='Could not load OpenRouter: '+e.message});
