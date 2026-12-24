@@ -167,7 +167,7 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
 <h2 style="font-size:1.15rem">OpenRouter models</h2>
 <div class="actions"><input id="orq" placeholder="Filter models, e.g. qwen" style="max-width:260px"><label><input type="checkbox" id="orfree" style="min-width:auto;flex:none"> Free only</label><select id="orcap"><option value="">Can do: anything</option><option>Chat / text</option><option>Reads images</option><option>Reads files</option><option>Hears audio</option><option>Watches video</option><option>Makes images</option><option>Makes audio</option><option>Uses tools</option><option>Reasoning</option></select></div>
 <div class="count" id="orcount">Loading...</div>
-<div style="max-height:420px;overflow:auto"><table style="min-width:0"><thead><tr><th>Model</th><th>Can do</th><th>Context</th><th>Price per 1M tokens (in / out)</th></tr></thead><tbody id="orbody"></tbody></table></div>
+<div style="max-height:420px;overflow:auto"><table style="min-width:0"><thead><tr><th class="sortable or-sort" data-or="name">Model</th><th>Can do</th><th class="sortable or-sort" data-or="context">Context ↕</th><th class="sortable or-sort" data-or="price">Price per 1M tokens (in / out) ↕</th><th>Access / Get it</th></tr></thead><tbody id="orbody"></tbody></table></div>
 </section>
 <h2 style="font-size:1.15rem">Free tools (manual list, not verified)</h2>
     <div class="controls">
@@ -554,7 +554,7 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
     let sortKey = null;
     let sortDir = "desc";
 
-    document.querySelectorAll("th.sortable").forEach(th => {
+    document.querySelectorAll("th.sortable:not(.or-sort)").forEach(th => {
       th.addEventListener("click", () => {
         const key = th.dataset.sort;
         if (sortKey === key) {
@@ -744,11 +744,22 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
       return [[o.includes('text'),'Chat / text'],[i.includes('image'),'Reads images'],[i.includes('file'),'Reads files'],[i.includes('audio'),'Hears audio'],[i.includes('video'),'Watches video'],[o.includes('image'),'Makes images'],[o.includes('audio')||o.includes('speech'),'Makes audio'],[p.includes('tools'),'Uses tools'],[p.includes('reasoning'),'Reasoning']].filter(x=>x[0]).map(x=>x[1]);
     }
     const price=v=>v==null||Number(v)<0?'varies':'$'+Number((v*1e6).toFixed(3));
+    let orKey=null,orDir=1;
+    const orVal={name:m=>(m.name||m.id).toLowerCase(),context:m=>m.context_length||0,price:m=>{const v=Number(m.pricing?.prompt);return isFree(m)?0:v>0?v:Infinity}};
+    document.querySelectorAll('.or-sort').forEach(th=>th.addEventListener('click',()=>{
+      const k=th.dataset.or;orDir=orKey===k?-orDir:(k==='context'?-1:1);orKey=k;orRender();
+    }));
+    function getIt(m){
+      const a=(u,t)=>`<a class="iface" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+      const text=(m.architecture?.output_modalities||['text']).includes('text');
+      return (text?a('https://openrouter.ai/chat?models='+encodeURIComponent(m.id),'Web chat'):'')+a('https://openrouter.ai/'+m.id+'/api','API / CLI')+(m.hugging_face_id?a('https://huggingface.co/'+m.hugging_face_id,'Download (local)'):'');
+    }
     function orRender(){
       const words=document.getElementById('orq').value.toLowerCase().split(/\s+/),only=document.getElementById('orfree').checked,cap=document.getElementById('orcap').value;
       const rows=orModels.filter(m=>(!only||isFree(m))&&(!cap||canDo(m).includes(cap))&&words.every(w=>(m.id+' '+m.name).toLowerCase().includes(w)));
-      document.getElementById('orcount').textContent=rows.length+' of '+orModels.length+' models, free first ('+orModels.filter(isFree).length+' free)';
-      document.getElementById('orbody').innerHTML=rows.map(m=>`<tr><td><a style="white-space:normal" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener noreferrer">${esc(m.name||m.id)}</a></td><td>${canDo(m).map(c=>`<span class="iface">${c}</span>`).join('')}</td><td>${esc(m.context_length?.toLocaleString()||'?')}</td><td>${isFree(m)?'<span class="yes">Free</span>':esc(m.pricing?.prompt==='0'&&m.pricing?.completion==='0'?'Check model page':price(m.pricing?.prompt)+' / '+price(m.pricing?.completion))}</td></tr>`).join('');
+      if(orKey)rows.sort((a,b)=>{const x=orVal[orKey](a),y=orVal[orKey](b);return x<y?-orDir:x>y?orDir:0});
+      document.getElementById('orcount').textContent=rows.length+' of '+orModels.length+' models ('+orModels.filter(isFree).length+' free)';
+      document.getElementById('orbody').innerHTML=rows.map(m=>`<tr><td><a style="white-space:normal" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener noreferrer">${esc(m.name||m.id)}</a></td><td>${canDo(m).map(c=>`<span class="iface">${c}</span>`).join('')}</td><td>${esc(m.context_length?.toLocaleString()||'?')}</td><td>${isFree(m)?'<span class="yes">Free</span>':esc(m.pricing?.prompt==='0'&&m.pricing?.completion==='0'?'Check model page':price(m.pricing?.prompt)+' / '+price(m.pricing?.completion))}</td><td>${getIt(m)}</td></tr>`).join('');
     }
     document.getElementById('orq').addEventListener('input',orRender);
     document.getElementById('orfree').addEventListener('change',orRender);
