@@ -289,18 +289,30 @@
     ];
 
     const defaults=JSON.parse(JSON.stringify(TOOLS));
+const OWNER_VALUES=['Owned','Installed','Trial','Not Used'];
+const VERIFY_VALUES=['Unverified','Advertised','Personally verified'];
+const ACCESS_VALUES=['App','IDE','CLI','API','Local'];
+const CAP_KEYS=['chat','code','image','video','audio','other'];
+const DETAIL_OPTIONS=['Image generation','Image understanding','File analysis','Audio transcription','Audio generation','Video understanding','Video generation','Tool use','Web research','Code execution'];
+function enrich(t){return {...t,id:t.id||'tool-'+encodeURIComponent(t.name.toLowerCase()),ownership:OWNER_VALUES.includes(t.ownership)?t.ownership:'Not Used',verification:VERIFY_VALUES.includes(t.verification)?t.verification:'Unverified',source:typeof t.source==='string'?t.source:'',details:Array.isArray(t.details)?t.details.filter(x=>typeof x==='string'):[]}}
+function validV4(t){return valid(t)&&typeof t.name==='string'&&t.name.trim().length>0&&t.name.length<=120&&typeof t.provider==='string'&&t.provider.trim().length>0&&typeof t.free==='string'&&t.free.trim().length>0&&typeof t.url==='string'&&/^https:\/\/[^\s]+$/.test(t.url)&&typeof t.caps==='object'&&CAP_KEYS.every(k=>['yes','no','partial'].includes(t.caps[k]))&&t.access.length>0&&t.access.every(a=>ACCESS_VALUES.includes(a))&&OWNER_VALUES.includes(t.ownership)&&VERIFY_VALUES.includes(t.verification)&&Array.isArray(t.details)&&t.details.length<=30&&t.details.every(x=>typeof x==='string'&&x.length>0&&x.length<100)&&typeof t.id==='string'&&t.id.length>0&&t.id.length<250&&typeof t.source==='string'&&(!t.source||/^https:\/\/[^\s]+$/.test(t.source))&&['Daily','Monthly','None'].includes(t.resetGroup)}
+
     const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-    try{const saved=JSON.parse(store.get('catalogV3'));if(Array.isArray(saved)&&saved.every(valid))TOOLS.splice(0,TOOLS.length,...saved)}catch{}
-    const favorites=new Set(JSON.parse(store.get('favoritesV3')||'[]')),selected=new Set();let favoritesOnly=false;
+    try{const saved=JSON.parse(store.get('catalogV4')||store.get('catalogV3'));if(Array.isArray(saved)&&saved.every(valid))TOOLS.splice(0,TOOLS.length,...saved.map(enrich))}catch{}
+TOOLS.splice(0,TOOLS.length,...TOOLS.map(enrich));
+    let oldFavorites=[];try{const f=JSON.parse(store.get('favoritesV3')||'[]');if(Array.isArray(f))oldFavorites=f}catch{}
+let v4Favorites=[];try{const f=JSON.parse(store.get('favoritesV4')||'[]');if(Array.isArray(f))v4Favorites=f}catch{}const favorites=new Set(v4Favorites);if(!store.get('favoritesV4'))for(const t of TOOLS)if(oldFavorites.includes(t.name))favorites.add(t.id);const selected=new Set();let favoritesOnly=false;
     function valid(t){return t&&typeof t.name==='string'&&typeof t.provider==='string'&&t.caps&&Array.isArray(t.access)&&typeof t.url==='string'&&t.url.startsWith('https://')&&typeof t.free==='string'&&typeof t.rating==='string'&&typeof t.bestFor==='string'&&typeof t.reset==='string'&&typeof t.resetGroup==='string'&&typeof t.otherNote==='string'}
     function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-    function save(){store.set('catalogV3',JSON.stringify(TOOLS));store.set('favoritesV3',JSON.stringify([...favorites]))}
+    function save(){store.set('catalogV4',JSON.stringify(TOOLS));store.set('favoritesV4',JSON.stringify([...favorites]))}
     function msg(t){document.getElementById('status').textContent=t}
     const tbody = document.getElementById("tbody");
     const searchEl = document.getElementById("search");
     const interfaceEl = document.getElementById("interfaceFilter");
     const resetEl = document.getElementById("resetFilter");
     const countEl = document.getElementById("count");
+const ownershipEl=document.getElementById('ownershipFilter'),verificationEl=document.getElementById('verificationFilter'),detailEl=document.getElementById('detailFilter');
+function refreshDetails(){const v=detailEl.value;const opts=[...new Set([...DETAIL_OPTIONS,...TOOLS.flatMap(t=>t.details)])].sort();detailEl.innerHTML='<option value="all">All detailed capabilities</option>'+opts.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');detailEl.value=opts.includes(v)?v:'all'}
     const activeCaps = new Set();
     const activeAccess = new Set();
     let sortKey = null;
@@ -354,14 +366,18 @@
     }
 
     function render() {
+        refreshDetails();
       const q = searchEl.value.trim().toLowerCase();
       const iface = interfaceEl.value;
       const rst = resetEl.value;
 
       const filtered = TOOLS.filter(t => {
-        const text = [t.name, t.provider, t.otherNote, t.free, t.access.join(" ")].join(" ").toLowerCase();
+        const text = [t.name, t.provider, t.otherNote, t.free, t.access.join(" "), t.details.join(" "), t.ownership, t.verification].join(" ").toLowerCase();
         if (q && !text.includes(q)) return false;
-        if(favoritesOnly&&!favorites.has(t.name))return false;
+        if(favoritesOnly&&!favorites.has(t.id))return false;
+          if(ownershipEl.value!=='all'&&t.ownership!==ownershipEl.value)return false;
+          if(verificationEl.value!=='all'&&t.verification!==verificationEl.value)return false;
+          if(detailEl.value!=='all'&&!t.details.includes(detailEl.value))return false;
         const purpose=document.getElementById('purpose').value;
         if(purpose==='local'&&!t.access.includes('Local'))return false;
         if(['code','video','image'].includes(purpose)&&t.caps[purpose]!=='yes')return false;
@@ -428,7 +444,7 @@
           <td class="center">${mark(t.caps.image)}</td>
           <td class="center">${mark(t.caps.video)}</td>
           <td class="center">${mark(t.caps.audio)}</td>
-          <td class="center" title="${esc(t.otherNote)}">${mark(t.caps.other)}<div class="provider">${esc(t.otherNote)}</div></td>
+          <td class="center" title="${esc(t.otherNote)}">${mark(t.caps.other)}<div class="provider">${esc(t.otherNote)}</div><div class="provider">${esc(t.ownership)} · ${esc(t.verification)}${t.details.length?" · "+esc(t.details.join(", ")):""}</div>${t.source?`<div class="provider"><a href="${esc(t.source)}" target="_blank" rel="noopener noreferrer">Verification source ↗</a></div>`:""}<button type="button" class="edit-tool" data-id="${esc(t.id)}">Edit</button></td>
           <td>
             <div class="rating">★ ${esc(t.rating)}</div>
             <div class="best-for">${esc(t.bestFor)}</div>
@@ -437,7 +453,7 @@
           <td>${esc(t.free)}</td>
           <td><span class="reset-tag">${esc(t.reset)}</span></td>
           <td style="font-size:0.78rem;color:#cbd5e1;">${esc(t.promo || "Check live")}</td>
-          <td><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></td><td><button class="favorite" data-name="${esc(t.name)}" aria-label="Favorite ${esc(t.name)}">${favorites.has(t.name)?'★':'☆'}</button> <input class="pick" type="checkbox" data-name="${esc(t.name)}" aria-label="Select ${esc(t.name)}" ${selected.has(t.name)?'checked':''} style="min-width:auto"></td>
+          <td><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></td><td><button class="favorite" data-name="${esc(t.id)}" aria-label="Favorite ${esc(t.name)}">${favorites.has(t.id)?'★':'☆'}</button> <input class="pick" type="checkbox" data-name="${esc(t.id)}" aria-label="Select ${esc(t.name)}" ${selected.has(t.id)?'checked':''} style="min-width:auto"></td>
         </tr>
       `).join("") || `<tr><td colspan="14" style="text-align:center;color:var(--muted);padding:18px;">No matching models found.</td></tr>`;
     }
@@ -446,15 +462,20 @@
     tbody.addEventListener('change',e=>{if(!e.target.matches('.pick'))return;const n=e.target.dataset.name;e.target.checked?selected.add(n):selected.delete(n)});
     document.getElementById('purpose').addEventListener('change',render);
     document.getElementById('favOnly').addEventListener('click',e=>{favoritesOnly=!favoritesOnly;e.target.textContent=favoritesOnly?'★ Favorites only':'☆ Favorites only';render()});
-    document.getElementById('add').addEventListener('click',()=>{const name=prompt('Tool name');if(!name||!name.trim())return;if(TOOLS.some(t=>t.name===name.trim())){msg('Name already exists');return}const url=prompt('Official HTTPS URL','https://');if(!url||!/^https:\/\/[^\s]+$/.test(url)){msg('Valid HTTPS URL required');return}const provider=prompt('Provider','Custom')||'Custom';const free=prompt('Free tier description','Unverified')||'Unverified';const access=prompt('Access (App, IDE, CLI, API, Local)','App')||'App';const caps={};for(const c of ['chat','code','image','video','audio','other'])caps[c]=confirm('Supports '+c+'?')?'yes':'no';TOOLS.push({name:name.trim(),url,provider,free,access:access.split(',').map(x=>x.trim()).filter(x=>['App','IDE','CLI','API','Local'].includes(x)),caps,rating:'0/5',bestFor:'User added',otherNote:'User added',reset:'Unverified',resetGroup:'Daily'});save();render();msg('Tool added locally')});
-    document.getElementById('remove').addEventListener('click',()=>{if(!selected.size){msg('Select tools first');return}if(!confirm('Remove selected tools?'))return;for(let i=TOOLS.length-1;i>=0;i--)if(selected.has(TOOLS[i].name))TOOLS.splice(i,1);selected.clear();save();render()});
-    document.getElementById('compare').addEventListener('click',()=>{const arr=TOOLS.filter(t=>selected.has(t.name)).slice(0,4);if(arr.length<2){msg('Select 2 to 4 tools');return}const el=document.getElementById('comparison');const rows=[['Provider',t=>t.provider],['Free tier',t=>t.free],['Reset',t=>t.reset],['Best for',t=>t.bestFor],['Access',t=>t.access.join(', ')],...['chat','code','image','video','audio','other'].map(c=>[c,t=>t.caps[c]])];el.innerHTML='<h3>Comparison</h3><table><thead><tr><th>Feature</th>'+arr.map(t=>`<th>${esc(t.name)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(([label,fn])=>`<tr><th>${esc(label)}</th>${arr.map(t=>`<td>${esc(fn(t))}</td>`).join('')}</tr>`).join('')+'</tbody></table>';el.hidden=false});
+    function openEditor(t){const d=document.getElementById('toolEditor'),f=document.getElementById('toolForm');f.reset();f.elements.editId.value=t?.id||'';for(const k of ['name','url','provider','free','ownership','verification','source'])if(t)f.elements[k].value=t[k]||'';if(t){f.elements.access.value=t.access.join(', ');f.elements.details.value=t.details.join(', ');for(const k of CAP_KEYS)f.elements['cap_'+k].value=t.caps[k]}document.getElementById('saveTool').textContent=t?'Update tool':'Save tool';d.open=true;d.scrollIntoView({block:'nearest'});f.elements.name.focus()}
+document.getElementById('add').onclick=()=>openEditor(null);
+tbody.addEventListener('click',e=>{const b=e.target.closest('.edit-tool');if(b)openEditor(TOOLS.find(t=>t.id===b.dataset.id))});
+document.getElementById('toolForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),editId=String(f.get('editId')),original=TOOLS.find(t=>t.id===editId),name=String(f.get('name')).trim(),url=String(f.get('url')).trim(),access=String(f.get('access')).split(',').map(x=>x.trim());if(!name||TOOLS.some(t=>t!==original&&t.name.toLowerCase()===name.toLowerCase())){msg('Tool name must be unique');return}if(!/^https:\/\/[^\s]+$/.test(url)||!access.length||access.some(a=>!ACCESS_VALUES.includes(a))){msg('Enter an HTTPS URL and valid access types');return}const caps=Object.fromEntries(CAP_KEYS.map(k=>[k,String(f.get('cap_'+k))]));const data={...(original||{}),name,url,provider:String(f.get('provider')).trim(),free:String(f.get('free')).trim(),access,caps,otherNote:original?.otherNote||'User added',rating:original?.rating||'0/5',bestFor:original?.bestFor||'User added',reset:original?.reset||'Unverified',resetGroup:original?.resetGroup||'Daily',ownership:String(f.get('ownership')),verification:String(f.get('verification')),source:String(f.get('source')).trim(),details:String(f.get('details')).split(',').map(x=>x.trim()).filter(Boolean)};const t=enrich(data);if(!validV4(t)||(!original&&TOOLS.some(x=>x.id===t.id))){msg('Invalid tool details');return}if(original)TOOLS.splice(TOOLS.indexOf(original),1,t);else TOOLS.push(t);save();render();e.target.reset();document.getElementById('toolEditor').open=false;msg(original?'Tool updated':'Tool added locally')});
+document.getElementById('remove').addEventListener('click',()=>{if(!selected.size){msg('Select tools first');return}if(!confirm('Remove selected tools?'))return;for(let i=TOOLS.length-1;i>=0;i--)if(selected.has(TOOLS[i].id))TOOLS.splice(i,1);selected.clear();save();render()});
+    document.getElementById('compare').addEventListener('click',()=>{const arr=TOOLS.filter(t=>selected.has(t.id)).slice(0,4);if(selected.size>4)msg('More than four selected; comparing first four only');if(arr.length<2){msg('Select 2 to 4 tools');return}const el=document.getElementById('comparison');const rows=[['Provider',t=>t.provider],['Free tier',t=>t.free],['Reset',t=>t.reset],['Best for',t=>t.bestFor],['Access',t=>t.access.join(', ')],['Ownership',t=>t.ownership],['Verification',t=>t.verification],['Detailed capabilities',t=>t.details.join(', ')||'Not recorded'],...['chat','code','image','video','audio','other'].map(c=>[c,t=>t.caps[c]])];el.innerHTML='<h3>Comparison</h3><table><thead><tr><th>Feature</th>'+arr.map(t=>`<th>${esc(t.name)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(([label,fn])=>`<tr><th>${esc(label)}</th>${arr.map(t=>`<td>${esc(fn(t))}</td>`).join('')}</tr>`).join('')+'</tbody></table>';el.hidden=false});
     document.getElementById('export').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(TOOLS,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='ai-catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
-    document.getElementById('import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw Error();const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.length>1000||!data.every(valid)||new Set(data.map(t=>t.name)).size!==data.length)throw Error();TOOLS.splice(0,TOOLS.length,...data);selected.clear();save();render();msg('Imported '+data.length+' tools')}catch{msg('Invalid catalog JSON; unchanged')}e.target.value=''});
-    document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Restore original catalog?'))return;TOOLS.splice(0,TOOLS.length,...JSON.parse(JSON.stringify(defaults)));selected.clear();favorites.clear();save();render()});
-    document.getElementById('theme').addEventListener('click',()=>{document.body.classList.toggle('light');store.set('themeV3',document.body.classList.contains('light')?'light':'dark')});if(store.get('themeV3')==='light')document.body.classList.add('light');
+    document.getElementById('import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw Error();const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.length>1000||!data.every(valid)||new Set(data.map(t=>t.name.toLowerCase())).size!==data.length)throw Error();const incoming=data.map(enrich);if(!incoming.every(validV4)||new Set(incoming.map(t=>t.id)).size!==incoming.length)throw Error();if(!confirm('Replace current catalog with '+incoming.length+' imported tools? Export a backup first.')){e.target.value='';return;}const backup=JSON.stringify(TOOLS);store.set('catalogBackupV4',backup);TOOLS.splice(0,TOOLS.length,...incoming);selected.clear();save();render();msg('Imported '+data.length+' tools')}catch{msg('Invalid catalog JSON; unchanged')}e.target.value=''});
+    document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Restore original catalog?'))return;store.set('catalogBackupV4',JSON.stringify(TOOLS));TOOLS.splice(0,TOOLS.length,...JSON.parse(JSON.stringify(defaults)).map(enrich));selected.clear();favorites.clear();save();render()});
+    document.getElementById('restoreBackup').addEventListener('click',()=>{try{const data=JSON.parse(store.get('catalogBackupV4'));if(!Array.isArray(data)||!data.every(validV4)||new Set(data.map(t=>t.id)).size!==data.length)throw Error('No valid backup');if(!confirm('Restore the last local catalog backup? Current data will be replaced.'))return;const current=JSON.stringify(TOOLS);TOOLS.splice(0,TOOLS.length,...data);store.set('catalogBackupV4',current);selected.clear();save();render();msg('Backup restored')}catch(e){msg('Cannot restore backup: '+e.message)}});
+document.getElementById('theme').addEventListener('click',()=>{document.body.classList.toggle('light');store.set('themeV3',document.body.classList.contains('light')?'light':'dark')});if(store.get('themeV3')==='light')document.body.classList.add('light');
     searchEl.addEventListener("input", render);
     interfaceEl.addEventListener("change", render);
+ownershipEl.addEventListener("change",render);verificationEl.addEventListener("change",render);detailEl.addEventListener("change",render);
     resetEl.addEventListener("change", render);
     render();
 
@@ -551,7 +572,7 @@ document.getElementById('addsite').addEventListener('submit',e=>{
 });
 document.addEventListener('click',e=>{const u=e.target.dataset.del;if(!u)return;mine=mine.filter(m=>m.url!==u);store.set('mySites',JSON.stringify(mine));showSites()});
 document.getElementById('sexport').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(allSites(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='sites.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
-fetch('sites.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{shared=d;showSites()}).catch(()=>{document.getElementById('smsg').textContent='Could not load sites.json';showSites()});
+fetch('sites.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{shared=d;showSites()}).catch(()=>{document.getElementById('smsg').textContent='Shared sites.json not included in this test package; personal sites remain available';showSites()});
 
 // Minimise sections and remember it on this device
 let boxState={};

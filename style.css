@@ -151,3 +151,7 @@ td:nth-child(5)::before{content:"Video "}td:nth-child(6)::before{content:"Audio 
 .site{padding:8px 0;border-bottom:1px solid var(--border)}
 .box>summary::after{content:"+ Open";float:right;font-size:.8rem;font-weight:400;color:var(--accent)}
 .box[open]>summary::after{content:"– Minimise"}
+
+/* V4 editor and filter additions */
+.editor{border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0}.editor summary{cursor:pointer;color:var(--accent);font-weight:600}.editor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}.editor label,.controls label{display:flex;flex-direction:column;gap:5px;font-size:.84rem}.editor input,.editor select{width:100%;min-width:0}.editor fieldset{border:1px solid var(--border);border-radius:8px;padding:10px;margin:12px 0}.editor button{background:var(--surface);border:1px solid var(--accent);color:var(--text);padding:9px 15px;border-radius:8px;cursor:pointer;margin-right:8px}.editor button:hover{background:var(--row-hover)}#backupNotice{color:var(--muted);font-size:.8rem}button:focus-visible,summary:focus-visible,th.sortable:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.edit-tool{background:var(--surface);border:1px solid var(--border);color:var(--accent);padding:4px 9px;border-radius:6px;cursor:pointer;margin-top:5px}.edit-tool:focus-visible{outline:2px solid var(--accent)}

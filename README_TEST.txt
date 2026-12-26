@@ -1,0 +1,1 @@
+V4.1 test package. Preserve your original GitHub files. The original sites.json was not provided; copy your existing sites.json into this folder to test the shared AI site directory. Serve with py -m http.server 8000 and test locally before publishing. Export your existing catalog first. No GitHub changes were made.
