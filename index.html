@@ -27,41 +27,20 @@
 <div style="max-height:420px;overflow:auto"><table style="min-width:0"><thead><tr><th class="sortable or-sort" data-or="name">Model</th><th>Can do</th><th class="sortable or-sort" data-or="context">Context ↕</th><th class="sortable or-sort" data-or="price">Price per 1M tokens (in / out) ↕</th><th>Access / Get it</th></tr></thead><tbody id="orbody"></tbody></table></div>
 </section>
 </details>
-<details class="box"><summary>My AI sites</summary>
-<form id="addsite" class="actions"><input id="sname" placeholder="Name" required><input id="surl" type="url" placeholder="https://..." required><input id="suse" placeholder="Used for" required><input id="ssec" list="seclist" placeholder="Section (optional)"><datalist id="seclist"></datalist><button>Add site</button><button type="button" id="sexport">Export sites.json</button></form>
-<div class="actions"><input id="sfind" type="search" placeholder="Find a site by name or use, e.g. video"></div><div class="count" id="smsg"></div><div id="sites"></div>
-</details>
-<div id="extra"></div>
-<details class="box"><summary>Free tools (manual list, not verified)</summary>
+<details class="box" open><summary>Free AI apps &amp; clients</summary>
 
     <div class="controls">
-      <input type="text" id="search" placeholder="Search model, provider, region, or note..." />
-      <select id="interfaceFilter">
-        <option value="all">All Access (CLI / IDE / App / API / Local)</option>
-        <option value="CLI">CLI / Terminal</option>
-        <option value="IDE">IDE / Editor</option>
-        <option value="App">Web / Desktop App</option>
-        <option value="API">API</option>
-        <option value="Local">Local (Offline)</option>
-      </select>
-      <select id="resetFilter">
-        <option value="all">All Reset Cycles</option>
-        <option value="None">No Limit (Local)</option>
-        <option value="Daily">Per-minute / Daily</option>
-        <option value="Monthly">Monthly</option>
-      </select>
+      <input type="text" id="search" placeholder="Search app, platform (web/desktop/IDE/CLI), or capability..." />
     </div>
 
-    <div class="controls" aria-label="Personal and verification filters"><label>My status <select id="ownershipFilter"><option value="all">All statuses</option><option>Owned</option><option>Installed</option><option>Trial</option><option>Not Used</option></select></label><label>Detailed capability <select id="detailFilter"><option value="all">All detailed capabilities</option></select></label><label>Verification <select id="verificationFilter"><option value="all">All verification states</option><option>Unverified</option><option>Advertised</option><option>Personally verified</option></select></label></div>
-<details class="editor" id="toolEditor"><summary>Add a tool with detailed capabilities</summary><form id="toolForm"><input type="hidden" name="editId" value=""><div class="editor-grid"><label>Name<input name="name" required maxlength="120"></label><label>Official HTTPS URL<input name="url" type="url" required pattern="https://.*"></label><label>Provider<input name="provider" required></label><label>Free tier description<input name="free" required></label><label>Access (comma separated: App, IDE, CLI, API, Local)<input name="access" value="App" required></label><label>Ownership<select name="ownership"><option>Not Used</option><option>Owned</option><option>Installed</option><option>Trial</option></select></label><label>Verification<select name="verification"><option>Unverified</option><option>Advertised</option><option>Personally verified</option></select></label><label>Verification source URL (optional)<input name="source" type="url"></label><label>Detailed capabilities (comma separated)<input name="details" placeholder="Image generation, File analysis, Tool use"></label></div><fieldset><legend>Broad capabilities</legend><div class="editor-grid"><label>Chat <select name="cap_chat"><option value="no">No</option><option value="partial">Partial</option><option value="yes">Yes</option></select></label><label>Code <select name="cap_code"><option value="no">No</option><option value="partial">Partial</option><option value="yes">Yes</option></select></label><label>Image <select name="cap_image"><option value="no">No</option><option value="partial">Partial</option><option value="yes">Yes</option></select></label><label>Video <select name="cap_video"><option value="no">No</option><option value="partial">Partial</option><option value="yes">Yes</option></select></label><label>Audio <select name="cap_audio"><option value="no">No</option><option value="partial">Partial</option><option value="yes">Yes</option></select></label><label>Other <select name="cap_other"><option value="no">No</option><option value="partial">Partial</option><option value="yes">Yes</option></select></label></div></fieldset><button type="submit" id="saveTool">Save tool</button><button type="reset">Clear</button></form></details>
-<div class="cap-toggles" id="capToggles">
+    <div class="cap-toggles" id="capToggles">
       <span style="font-size:0.8rem;color:var(--muted);align-self:center;margin-right:4px;">Filter by capability:</span>
       <button class="chip" data-cap="chat">Chat</button>
       <button class="chip" data-cap="code">Code</button>
       <button class="chip" data-cap="image">Image</button>
       <button class="chip" data-cap="video">Video</button>
       <button class="chip" data-cap="audio">Audio</button>
-      <button class="chip" data-cap="other">Other (Files/Agents/Tools)</button>
+      <button class="chip" data-cap="other">Other (Files/Agents/MCP)</button>
     </div>
 
     <div class="cap-toggles" id="accessToggles">
@@ -73,25 +52,30 @@
       <button class="chip access-chip" data-access="Local">Local</button>
     </div>
 
-    <section class="dynamic"><div id="stats"></div><div class="actions"><button id="add" type="button">+ Add tool</button><button id="remove">Remove selected</button><button id="compare">Compare selected</button><button id="favOnly">☆ Favorites only</button><button id="export">Export JSON</button><label>Import JSON <input id="import" type="file" accept=".json,application/json"></label><button id="reset">Restore defaults</button><button id="restoreBackup" type="button">Restore last backup</button><button id="theme">Light / Dark</button></div><label>Recommended for <select id="purpose"><option value="all">All uses</option><option value="code">Java / VS Code</option><option value="video">YouTube video</option><option value="image">Images</option><option value="local">Local AI</option></select></label><p id="status" role="status">Table below is manual and not verified. Use Search online for live results.</p><div id="comparison" hidden></div><p id="backupNotice" role="status"></p></section><div class="count" id="count"></div>
+    <section class="dynamic">
+      <div id="stats"></div>
+      <div class="actions">
+        <button id="refreshLive" type="button">↻ Refresh live</button>
+      </div>
+      <p id="status" role="status">Showing researched AI apps + fetching live open-source apps from GitHub...</p>
+    </section>
+    <div class="count" id="count"></div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th class="sortable" data-sort="name">Model / Tool<span class="sort-ind" id="sort-name"></span></th>
+            <th class="sortable" data-sort="name">App / Client<span class="sort-ind" id="sort-name"></span></th>
             <th class="center sortable" data-sort="chat">Chat<span class="sort-ind" id="sort-chat"></span></th>
             <th class="center sortable" data-sort="code">Code<span class="sort-ind" id="sort-code"></span></th>
             <th class="center sortable" data-sort="image">Image<span class="sort-ind" id="sort-image"></span></th>
             <th class="center sortable" data-sort="video">Video<span class="sort-ind" id="sort-video"></span></th>
             <th class="center sortable" data-sort="audio">Audio<span class="sort-ind" id="sort-audio"></span></th>
             <th class="center sortable" data-sort="other">Other<span class="sort-ind" id="sort-other"></span></th>
-            <th class="sortable" data-sort="rating">Best For / Rating<span class="sort-ind" id="sort-rating"></span></th>
+            <th class="sortable" data-sort="rating">Category / Stars<span class="sort-ind" id="sort-rating"></span></th>
             <th class="sortable" data-sort="access">Access<span class="sort-ind" id="sort-access"></span></th>
-            <th class="sortable" data-sort="free">Free Tier / Limit<span class="sort-ind" id="sort-free"></span></th>
-            <th class="sortable" data-sort="reset">Reset<span class="sort-ind" id="sort-reset"></span></th>
-            <th class="sortable" data-sort="promo">Promo / Trial<span class="sort-ind" id="sort-promo"></span></th>
-            <th>Link</th><th>Favorite / Select</th>
+            <th class="sortable" data-sort="free">Platforms / Free Tier<span class="sort-ind" id="sort-free"></span></th>
+            <th>Link</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -99,30 +83,41 @@
     </div>
 
     <div class="note">
-      <strong>Catalog is manually maintained, not live verified.</strong><br><strong>Legend:</strong> <span class="yes">✓</span> Supported · <span class="partial">~</span> Partial / model-dependent · <span class="no">—</span> Not included. The table was built offline; verify exact quotas on each official site.
+      <strong>Real apps only:</strong> Combines researched AI applications that have real web, desktop, mobile, IDE, or CLI apps with live open-source clients/agents fetched from GitHub. Raw models live in the <em>OpenRouter models</em> section above.<br>
+      <strong>Legend:</strong> <span class="yes">✓</span> Supported · <span class="no">—</span> Not included / not detected.
     </div>
   </details>
-<details class="box"><summary>Free promos and trials</summary>
-    <div class="note" style="margin-top:10px;background:rgba(167,139,250,0.08);border-color:rgba(167,139,250,0.3);color:#e9d5ff;">
-      <strong>Where to Spot Live Flash Promos &amp; Free Trials:</strong><br/>
-      Flash offers (like 1-hour free premium model windows) aren't auto-fetched offline. Check these hubs or ask me to refresh when you want a live scan:<br/>
-      • <a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener noreferrer">OpenRouter Free Models</a> (rotating <code>:free</code> promos) ·
-      <a href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces</a> (ZeroGPU free demos) ·
-      <a href="https://lmarena.ai" target="_blank" rel="noopener noreferrer">LMArena</a> (free blind testing of new frontier models) ·
-      <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">Google AI Studio</a> (preview model rollouts)
-    </div>
-</details>
-<details class="box"><summary>My PC scan (historical)</summary>
-    <div class="note" style="margin-top:10px;background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.3);color:#e2e8f0;">
-      <strong>Previous PC Scan (Historical, not live):</strong><br/>
-      <span style="color:#4ade80;">✓ Installed:</span> Node.js/npm, Python 3.13, <strong>Ollama</strong> (<code>C:\Users\Mageshchen\AppData\Local\Programs\Ollama\ollama.exe</code>), VS Code, winget<br/>
-      <span style="color:#94a3b8;">— Not installed:</span> Gemini CLI, Codex CLI, Claude Code CLI, Qwen CLI, GitHub CLI (<code>gh</code>), Cursor, Windsurf, LM Studio<br/><br/>
-      <strong>Ollama Local Models (Check &amp; Upgrade):</strong><br/>
-      Could not connect to Ollama server (<code>127.0.0.1:11434</code>) during the scan—start the Ollama app first, then run:<br/>
-      • List installed models: <code>ollama list</code><br/>
-      • Upgrade a model (re-pull latest): <code>ollama pull &lt;model-name&gt;</code><br/>
-      • Popular free coding models to try: <code>ollama pull qwen2.5-coder:7b</code> · <code>ollama pull deepseek-r1:8b</code> · <code>ollama pull llama3.2</code>
-    </div>
+<details class="box"><summary>Free promos and trials (live + researched)</summary>
+  <section class="dynamic">
+    <div class="actions"><button id="refreshPromos" type="button">↻ Refresh promos</button></div>
+    <div id="promoLive" role="status">Loading live free OpenRouter promos...</div>
+  </section>
+  <div class="table-wrap" style="margin-top:10px">
+    <table style="min-width:0">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Free Offer / Limit</th>
+          <th>Card Required?</th>
+          <th>Catch / Note</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>OpenCode Console (formerly Zen)</td><td>Rotating free hosted coding models (e.g. DeepSeek V4.1 Flash Free, HY4 Flash Free)</td><td><span class="yes">No</span></td><td>Undisclosed daily cap; some free models collect feedback (check privacy tags)</td><td><a href="https://opencode.ai" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>Google AI Studio (Gemini API)</td><td>Free Flash / Flash-Lite, Gemma &amp; embeddings</td><td><span class="yes">No</span></td><td>Free tier prompts may be used to improve Google products</td><td><a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>OpenRouter (<code>:free</code>)</td><td>Rotating free models (~20 RPM, 50 req/day; higher after $10 deposit)</td><td><span class="yes">No</span></td><td>Lineup changes frequently</td><td><a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>Groq</td><td>Free open LLMs (Qwen, gpt-oss) &amp; Whisper STT</td><td><span class="yes">No</span></td><td>Strict org-wide RPM / daily token limits</td><td><a href="https://console.groq.com" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>Cerebras</td><td>Free trial / dev tier with high daily token allowance</td><td><span class="yes">No</span></td><td>RPM/TPM caps for concurrent traffic</td><td><a href="https://cloud.cerebras.ai" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>Cloudflare Workers AI</td><td>Daily free Neurons allowance on edge network</td><td><span class="yes">No</span></td><td>Hard-stops daily until next reset</td><td><a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>GitHub Student Developer Pack</td><td>GitHub Copilot Pro free while enrolled + cloud/IDE perks</td><td><span class="yes">No</span></td><td>Requires verified student status</td><td><a href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>Google AI Pro (Student Promo)</td><td>Periodic 12-month student trial in eligible regions</td><td>Varies</td><td>Check regional/college eligibility</td><td><a href="https://gemini.google/students/" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>Cursor / Windsurf</td><td>Ongoing free tiers with monthly completions/credits</td><td><span class="yes">No</span></td><td>Past free Pro student year promos ended</td><td><a href="https://cursor.com" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>Arena AI</td><td>Free blind testing &amp; ranking of frontier models</td><td><span class="yes">No</span></td><td>Chat/eval only, no API</td><td><a href="https://arena.ai/" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+        <tr><td>Hugging Face Spaces</td><td>Free browser demos (ZeroGPU)</td><td><span class="yes">No</span></td><td>Serverless free API credits scaled back</td><td><a href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Open ↗</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </details>
   </div>
 

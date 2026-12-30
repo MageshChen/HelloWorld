@@ -1,0 +1,595 @@
+{
+  "updatedAt": "2026-12-30T14:45:19.488Z",
+  "openRouterFree": [
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-31b-it:free",
+    "liquid/lfm-3-1.7b:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "openrouter/free",
+    "particle-ai/particle-1:free",
+    "prime-intellect/intellect-4:free",
+    "recursive/flint-v1.1:free",
+    "scaledown/toolcall:free",
+    "z-ai/glm-5.3:free",
+    "~recursive/flint-latest:free",
+    "~z-ai/glm-latest:free"
+  ],
+  "githubApps": [
+    {
+      "name": "dsh-Go",
+      "fullName": "ccch1mneyyy/dsh-Go",
+      "stars": 85649,
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"
+    },
+    {
+      "name": "openinterpreter",
+      "fullName": "openinterpreter/openinterpreter",
+      "stars": 69158,
+      "url": "https://www.openinterpreter.com/",
+      "description": "Free, open-source AI agent for your desktop and terminal. An alternative to Claude Cowork and ChatGPT Work that runs ope"
+    },
+    {
+      "name": "ai-agent-book",
+      "fullName": "bojieli/ai-agent-book",
+      "stars": 62576,
+      "url": "https://github.com/bojieli/ai-agent-book",
+      "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码"
+    },
+    {
+      "name": "Codewhale",
+      "fullName": "codewhale-hq/Codewhale",
+      "stars": 41308,
+      "url": "https://codewhale.net/",
+      "description": "Open-source agent for terminal, web, and desktop. Contributions always welcome!"
+    },
+    {
+      "name": "nocobase",
+      "fullName": "nocobase/nocobase",
+      "stars": 25473,
+      "url": "https://www.nocobase.com",
+      "description": "NocoBase is the open-source foundation for building business software with AI.  With 30+ built-in enterprise capabilitie"
+    },
+    {
+      "name": "jcode",
+      "fullName": "1jehuang/jcode",
+      "stars": 24286,
+      "url": "https://jcode.sh",
+      "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows"
+    },
+    {
+      "name": "freebuff",
+      "fullName": "CodebuffAI/freebuff",
+      "stars": 15263,
+      "url": "https://freebuff.com",
+      "description": "Free unlimited AI coding agent for desktop, terminal (CLI), browser, and full-stack app deployment — plus Buffy personal"
+    },
+    {
+      "name": "ChuanhuChatGPT",
+      "fullName": "GaiZhenbiao/ChuanhuChatGPT",
+      "stars": 15197,
+      "url": "https://huggingface.co/spaces/JohnSmith9982/ChuanhuChatGPT",
+      "description": "GUI for ChatGPT API and many LLMs. Supports agents, file-based QA, GPT finetuning and query with web search. All with a "
+    },
+    {
+      "name": "locally-uncensored",
+      "fullName": "PurpleDoubleD/locally-uncensored",
+      "stars": 10724,
+      "url": "https://locallyuncensored.com",
+      "description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open s"
+    },
+    {
+      "name": "dsh-TUI",
+      "fullName": "ccch1mneyyy/dsh-TUI",
+      "stars": 9981,
+      "url": "https://tui.chimneys.ai/",
+      "description": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction"
+    },
+    {
+      "name": "TokenEconomizer",
+      "fullName": "microsoft/TokenEconomizer",
+      "stars": 9794,
+      "url": "https://github.com/microsoft/TokenEconomizer",
+      "description": "Experience-Driven Black-Box Cost Control for Coding Agents"
+    },
+    {
+      "name": "PI-Desktop",
+      "fullName": "vastsa/PI-Desktop",
+      "stars": 8818,
+      "url": "https://www.aiuo.net",
+      "description": "Local-first AI coding agent desktop: Electron + Rust host core + pi Agent Harness + user-installable plugins"
+    },
+    {
+      "name": "openevolve",
+      "fullName": "algorithmicsuperintelligence/openevolve",
+      "stars": 8158,
+      "url": "https://pypi.org/project/openevolve/",
+      "description": "Open-source implementation of AlphaEvolve: an evolutionary coding agent that uses LLMs to discover and optimize algorith"
+    }
+  ],
+  "sitesHealth": [
+    {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com",
+      "section": "AI chat, research & learning",
+      "use": "Writing, coding, images, questions",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Microsoft Copilot",
+      "url": "https://copilot.microsoft.com",
+      "section": "AI chat, research & learning",
+      "use": "Chat, research, image creation",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Gemini",
+      "url": "https://gemini.google.com",
+      "section": "AI chat, research & learning",
+      "use": "Research, writing, image analysis",
+      "alive": false,
+      "status": "error"
+    },
+    {
+      "name": "Claude",
+      "url": "https://claude.ai",
+      "section": "AI chat, research & learning",
+      "use": "Coding, document analysis, writing",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Perplexity",
+      "url": "https://perplexity.ai",
+      "section": "AI chat, research & learning",
+      "use": "Research with web sources",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "NotebookLM",
+      "url": "https://notebooklm.google.com",
+      "section": "AI chat, research & learning",
+      "use": "Document summaries, audio overviews",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Arena",
+      "url": "https://arena.ai",
+      "section": "AI chat, research & learning",
+      "use": "Compare AI models",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Duck.ai",
+      "url": "https://duck.ai",
+      "section": "AI chat, research & learning",
+      "use": "Privacy-focused chat",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Poe",
+      "url": "https://poe.com",
+      "section": "AI chat, research & learning",
+      "use": "Many AI models in one place",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "HuggingChat",
+      "url": "https://huggingface.co/chat",
+      "section": "AI chat, research & learning",
+      "use": "Chat with open models",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "DeepSeek",
+      "url": "https://chat.deepseek.com",
+      "section": "AI chat, research & learning",
+      "use": "Reasoning, maths, coding",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Mistral Le Chat",
+      "url": "https://chat.mistral.ai",
+      "section": "AI chat, research & learning",
+      "use": "Chat and document help",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Canva",
+      "url": "https://canva.com",
+      "section": "Images & design",
+      "use": "Posters, thumbnails, presentations",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Adobe Firefly",
+      "url": "https://firefly.adobe.com",
+      "section": "Images & design",
+      "use": "Image generation and editing",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Microsoft Designer",
+      "url": "https://designer.microsoft.com",
+      "section": "Images & design",
+      "use": "Graphics and social media designs",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Ideogram",
+      "url": "https://ideogram.ai",
+      "section": "Images & design",
+      "use": "Images with readable text",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Leonardo AI",
+      "url": "https://leonardo.ai",
+      "section": "Images & design",
+      "use": "AI art and character design",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Krea",
+      "url": "https://krea.ai",
+      "section": "Images & design",
+      "use": "Image generation and enhancement",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Recraft",
+      "url": "https://recraft.ai",
+      "section": "Images & design",
+      "use": "Illustrations and vector design",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Craiyon",
+      "url": "https://craiyon.com",
+      "section": "Images & design",
+      "use": "Text to image",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Bing Image Creator",
+      "url": "https://bing.com/images/create",
+      "section": "Images & design",
+      "use": "Images from descriptions",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Runway",
+      "url": "https://runwayml.com",
+      "section": "Video",
+      "use": "Generate and edit AI videos",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Pika",
+      "url": "https://pika.art",
+      "section": "Video",
+      "use": "Animate images, short videos",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Luma",
+      "url": "https://lumalabs.ai",
+      "section": "Video",
+      "use": "AI video and cinematic motion",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Kling AI",
+      "url": "https://klingai.com",
+      "section": "Video",
+      "use": "Text or image to video",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "PixVerse",
+      "url": "https://pixverse.ai",
+      "section": "Video",
+      "use": "Video effects and animations",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "CapCut",
+      "url": "https://capcut.com",
+      "section": "Video",
+      "use": "Editing, captions, effects",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "InVideo",
+      "url": "https://invideo.io",
+      "section": "Video",
+      "use": "Script to video",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "HeyGen",
+      "url": "https://heygen.com",
+      "section": "Video",
+      "use": "Talking avatars and presenters",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Descript",
+      "url": "https://descript.com",
+      "section": "Video",
+      "use": "Edit video using transcripts",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Google Flow",
+      "url": "https://labs.google/flow",
+      "section": "Video",
+      "use": "AI filmmaking",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "ElevenLabs",
+      "url": "https://elevenlabs.io",
+      "section": "Voice, music & audio",
+      "use": "AI voice generation",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Suno",
+      "url": "https://suno.com",
+      "section": "Voice, music & audio",
+      "use": "Complete songs",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Udio",
+      "url": "https://udio.com",
+      "section": "Voice, music & audio",
+      "use": "AI music",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Adobe Podcast",
+      "url": "https://podcast.adobe.com",
+      "section": "Voice, music & audio",
+      "use": "Improve voice recordings",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "AIVA",
+      "url": "https://aiva.ai",
+      "section": "Voice, music & audio",
+      "use": "Instrumental music",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Otter.ai",
+      "url": "https://otter.ai",
+      "section": "Voice, music & audio",
+      "use": "Transcription and meeting notes",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "TTSMaker",
+      "url": "https://ttsmaker.com",
+      "section": "Voice, music & audio",
+      "use": "Text to speech",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Whisper",
+      "url": "https://github.com/openai/whisper",
+      "section": "Voice, music & audio",
+      "use": "Open-source speech transcription",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "GitHub Copilot",
+      "url": "https://github.com/features/copilot",
+      "section": "Coding & app development",
+      "use": "AI coding assistant",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Gemini Code Assist",
+      "url": "https://codeassist.google",
+      "section": "Coding & app development",
+      "use": "Code generation and debugging",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Google AI Studio",
+      "url": "https://aistudio.google.com",
+      "section": "Coding & app development",
+      "use": "Experiments and app prototypes",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Replit",
+      "url": "https://replit.com",
+      "section": "Coding & app development",
+      "use": "Build and run apps online",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Bolt",
+      "url": "https://bolt.new",
+      "section": "Coding & app development",
+      "use": "Websites from prompts",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Lovable",
+      "url": "https://lovable.dev",
+      "section": "Coding & app development",
+      "use": "Generate web apps",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "v0",
+      "url": "https://v0.app",
+      "section": "Coding & app development",
+      "use": "Generate React interfaces",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Continue",
+      "url": "https://continue.dev",
+      "section": "Coding & app development",
+      "use": "Open-source coding assistant",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Ollama",
+      "url": "https://ollama.com",
+      "section": "Coding & app development",
+      "use": "Run models locally",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "LM Studio",
+      "url": "https://lmstudio.ai",
+      "section": "Coding & app development",
+      "use": "Manage local models",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co",
+      "section": "Coding & app development",
+      "use": "Open models and AI apps",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Antigravity",
+      "url": "https://antigravity.google",
+      "section": "Coding & app development",
+      "use": "Agentic development environment",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Gamma",
+      "url": "https://gamma.app",
+      "section": "Presentations, productivity & study",
+      "use": "Presentations",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "Napkin AI",
+      "url": "https://napkin.ai",
+      "section": "Presentations, productivity & study",
+      "use": "Text to visual explanations",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Notion",
+      "url": "https://notion.so",
+      "section": "Presentations, productivity & study",
+      "use": "Notes, planning, AI help",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Grammarly",
+      "url": "https://grammarly.com",
+      "section": "Presentations, productivity & study",
+      "use": "Grammar and writing",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "QuillBot",
+      "url": "https://quillbot.com",
+      "section": "Presentations, productivity & study",
+      "use": "Paraphrasing and summaries",
+      "alive": true,
+      "status": 403
+    },
+    {
+      "name": "DeepL",
+      "url": "https://deepl.com",
+      "section": "Presentations, productivity & study",
+      "use": "Translation",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Elicit",
+      "url": "https://elicit.com",
+      "section": "Presentations, productivity & study",
+      "use": "Academic research",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Consensus",
+      "url": "https://consensus.app",
+      "section": "Presentations, productivity & study",
+      "use": "Research paper discovery",
+      "alive": true,
+      "status": 200
+    },
+    {
+      "name": "Semantic Scholar",
+      "url": "https://semanticscholar.org",
+      "section": "Presentations, productivity & study",
+      "use": "Scientific literature search",
+      "alive": true,
+      "status": 200
+    }
+  ]
+}

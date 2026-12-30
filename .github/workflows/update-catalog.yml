@@ -1,0 +1,55 @@
+name: Update AI Catalog
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run catalog updater
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update-catalog.mjs
+
+      - name: Create Pull Request if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          BRANCH="chore/catalog-update-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add sites.json data/live-status.json CHANGELOG.md
+          git commit -m "chore: update live AI catalog ($(date -u +%Y-%m-%d))"
+          git push -f origin "$BRANCH"
+
+          if gh pr list --head "$BRANCH" --state open --json number --jq 'length' | grep -q '^0$'; then
+            gh pr create \
+              --base master \
+              --head "$BRANCH" \
+              --title "chore: live AI catalog update ($(date -u +%Y-%m-%d))" \
+              --body "Automated daily catalog snapshot and diff. See \`CHANGELOG.md\` for what was added or removed."
+          else
+            echo "Pull request for $BRANCH already exists and was updated."
+          fi
