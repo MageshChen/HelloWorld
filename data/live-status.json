@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:45:19.488Z",
+  "updatedAt": "2026-12-31T13:57:17.983Z",
   "openRouterFree": [
     "google/gemma-4-26b-a4b-it:free",
     "google/gemma-4-31b-it:free",
@@ -21,49 +21,42 @@
     {
       "name": "dsh-Go",
       "fullName": "ccch1mneyyy/dsh-Go",
-      "stars": 85649,
+      "stars": 86911,
       "url": "https://github.com/ccch1mneyyy/dsh-Go",
       "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"
     },
     {
       "name": "openinterpreter",
       "fullName": "openinterpreter/openinterpreter",
-      "stars": 69158,
+      "stars": 69172,
       "url": "https://www.openinterpreter.com/",
       "description": "Free, open-source AI agent for your desktop and terminal. An alternative to Claude Cowork and ChatGPT Work that runs ope"
     },
     {
-      "name": "ai-agent-book",
-      "fullName": "bojieli/ai-agent-book",
-      "stars": 62576,
-      "url": "https://github.com/bojieli/ai-agent-book",
-      "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码"
-    },
-    {
       "name": "Codewhale",
       "fullName": "codewhale-hq/Codewhale",
-      "stars": 41308,
+      "stars": 41313,
       "url": "https://codewhale.net/",
       "description": "Open-source agent for terminal, web, and desktop. Contributions always welcome!"
     },
     {
       "name": "nocobase",
       "fullName": "nocobase/nocobase",
-      "stars": 25473,
+      "stars": 25492,
       "url": "https://www.nocobase.com",
       "description": "NocoBase is the open-source foundation for building business software with AI.  With 30+ built-in enterprise capabilitie"
     },
     {
       "name": "jcode",
       "fullName": "1jehuang/jcode",
-      "stars": 24286,
+      "stars": 24304,
       "url": "https://jcode.sh",
       "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows"
     },
     {
       "name": "freebuff",
       "fullName": "CodebuffAI/freebuff",
-      "stars": 15263,
+      "stars": 15286,
       "url": "https://freebuff.com",
       "description": "Free unlimited AI coding agent for desktop, terminal (CLI), browser, and full-stack app deployment — plus Buffy personal"
     },
@@ -77,35 +70,35 @@
     {
       "name": "locally-uncensored",
       "fullName": "PurpleDoubleD/locally-uncensored",
-      "stars": 10724,
+      "stars": 10778,
       "url": "https://locallyuncensored.com",
       "description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open s"
     },
     {
       "name": "dsh-TUI",
       "fullName": "ccch1mneyyy/dsh-TUI",
-      "stars": 9981,
+      "stars": 9996,
       "url": "https://tui.chimneys.ai/",
       "description": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction"
     },
     {
       "name": "TokenEconomizer",
       "fullName": "microsoft/TokenEconomizer",
-      "stars": 9794,
+      "stars": 9812,
       "url": "https://github.com/microsoft/TokenEconomizer",
       "description": "Experience-Driven Black-Box Cost Control for Coding Agents"
     },
     {
       "name": "PI-Desktop",
       "fullName": "vastsa/PI-Desktop",
-      "stars": 8818,
+      "stars": 8834,
       "url": "https://www.aiuo.net",
       "description": "Local-first AI coding agent desktop: Electron + Rust host core + pi Agent Harness + user-installable plugins"
     },
     {
       "name": "openevolve",
       "fullName": "algorithmicsuperintelligence/openevolve",
-      "stars": 8158,
+      "stars": 8171,
       "url": "https://pypi.org/project/openevolve/",
       "description": "Open-source implementation of AlphaEvolve: an evolutionary coding agent that uses LLMs to discover and optimize algorith"
     }
@@ -133,7 +126,7 @@
       "section": "AI chat, research & learning",
       "use": "Research, writing, image analysis",
       "alive": false,
-      "status": "error"
+      "status": "UND_ERR_HEADERS_OVERFLOW"
     },
     {
       "name": "Claude",
@@ -149,7 +142,7 @@
       "section": "AI chat, research & learning",
       "use": "Research with web sources",
       "alive": true,
-      "status": 200
+      "status": 403
     },
     {
       "name": "NotebookLM",
@@ -165,7 +158,7 @@
       "section": "AI chat, research & learning",
       "use": "Compare AI models",
       "alive": true,
-      "status": 403
+      "status": 200
     },
     {
       "name": "Duck.ai",
@@ -412,8 +405,8 @@
       "url": "https://ttsmaker.com",
       "section": "Voice, music & audio",
       "use": "Text to speech",
-      "alive": true,
-      "status": 403
+      "alive": false,
+      "status": 500
     },
     {
       "name": "Whisper",
