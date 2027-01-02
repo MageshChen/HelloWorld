@@ -2,7 +2,7 @@
 
 Automatically updated by `.github/workflows/update-catalog.yml`.
 
-## 2026-12-31
+## 2027-01-01
 - **GitHub apps removed:** `bojieli/ai-agent-book`
 - **Sites unreachable:** TTSMaker (`500`)
 
